@@ -183,7 +183,7 @@ def nav_html(current):
         return (f'<li class="{"current" if cur else ""}"><button type="button" aria-expanded="false" aria-controls="{gid}">{label}</button>'
                 f'<ul class="drop" id="{gid}">{links}</ul></li>')
     exp = [("/experiences", "Browse all experiences")] + [(p, l) for p, l, *_ in EXPERIENCES]
-    enh = [(p, l) for p, l, *_ in ENHANCEMENTS]
+    enh = [("/enhancements", "Browse all enhancements")] + [(p, l) for p, l, *_ in ENHANCEMENTS]
     hol = (f'<li><a href="/holiday"{" aria-current=\"page\"" if current == "/holiday" else ""}>Holidays</a></li>' if HOL.SHOW else "")
     return (f'<ul class="nav" id="nav">{hol}{group("Experiences", exp, "m-exp")}{group("Enhancements", enh, "m-enh")}'
             f'{group("About", ABOUT, "m-about")}<li><a {x(GIFT)}>Gift Cards</a></li></ul>')
@@ -332,11 +332,12 @@ def related(path):
     group = EXPERIENCES if any(p == path for p, *_ in EXPERIENCES) else ENHANCEMENTS
     others = [g for g in group if g[0] != path][:4]
     label = "More experiences" if group is EXPERIENCES else "More enhancements"
+    hub, hub_label = ("/experiences", "Browse all experiences") if group is EXPERIENCES else ("/enhancements", "Browse all enhancements")
     cards = "".join(card(p, t, i, b) for p, _, t, i, b in others)
     return f'''<section>
   <div class="wrap">
     <div class="head"><div><div class="eyebrow">{label}</div><h2>While you're here</h2></div>
-      <a class="link" href="/experiences">Browse all experiences</a></div>
+      <a class="link" href="{hub}">{hub_label}</a></div>
     <div class="cards">{cards}</div>
   </div>
 </section>'''
@@ -427,7 +428,7 @@ def service_page(mod, group_label):
     first = "#menu" if menus else "#about"
     body = f'''<section class="page-hero" style="padding:0">
   <div class="txt">
-    <div class="crumbs"><a href="/">Home</a> / <a href="/experiences">{esc(group_label)}</a></div>
+    <div class="crumbs"><a href="/">Home</a> / <a href="/{group_label.lower()}">{esc(group_label)}</a></div>
     <div class="eyebrow">{esc(group_label)}</div>
     <h1>{esc(P["hero"]["title"])}</h1>
     {f'<p class="lede">{esc(P["hero"]["sub"])}</p>' if P["hero"].get("sub") else ""}
@@ -459,7 +460,7 @@ def service_page(mod, group_label):
                  "areaServed": {"@type": "City", "name": "Cincinnati"}, "url": url_of(path),
                  **({"offers": {"@type": "Offer", "price": first_price(it["price"]), "priceCurrency": "USD", "url": BOOK}} if first_price(it["price"]) else {})}
                 for s in menus for it in s["items"]]
-    ld = [crumbs_ld([("/", "Home"), ("/experiences", group_label), (path, P["hero"]["title"])])] + services + faq_ld(infos)
+    ld = [crumbs_ld([("/", "Home"), ("/" + group_label.lower(), group_label), (path, P["hero"]["title"])])] + services + faq_ld(infos)
     page(path, P["seo_title"], P["desc"], body, ld=ld, img=hero_img)
 
 for mod in ["japaneseheadspa", "facials", "massage", "asmr", "foot_spa", "blowout_bar", "daypackages"]:
@@ -501,7 +502,7 @@ page("/waxing", "Waxing | Omega Beauty & Wellness",
      "Get the smoothest skin in town with a wax from Omega Beauty & Wellness. Professional Brazilian, bikini, body and facial waxing by licensed estheticians in Cincinnati.",
      f'''<section class="page-hero" style="padding:0">
   <div class="txt">
-    <div class="crumbs"><a href="/">Home</a> / <a href="/experiences">Enhancements</a></div>
+    <div class="crumbs"><a href="/">Home</a> / <a href="/enhancements">Enhancements</a></div>
     <div class="eyebrow">Enhancements</div>
     <h1>Waxing</h1>
     <p class="lede">One of Cincinnati's top destinations for Brazilian and full body.</p>
@@ -513,7 +514,7 @@ page("/waxing", "Waxing | Omega Beauty & Wellness",
 <section id="menu"><div class="wrap"><div class="head"><div><div class="eyebrow">Waxing</div><h2>The menu</h2></div></div><div class="cols3">{cols}</div></div></section>
 <section class="bg-linen"><div class="wrap"><div class="know"><h2>What to expect</h2><div class="copy"><p>Omega Beauty’s waxing team is licensed, highly trained, and trusted, offering years of hands‑on experience in both Brazilian and full‑body waxing. Our estheticians focus on comfort, precision, and skin health, using quality waxes and soothing techniques that make every appointment smooth, quick, and confidence‑boosting. It’s why clients across Cincinnati consider Omega Beauty their go‑to spot for beautifully consistent results.</p></div></div></div></section>
 {related("/waxing")}{cta_band()}''',
-     ld=[crumbs_ld([("/", "Home"), ("/experiences", "Enhancements"), ("/waxing", "Waxing")])] + wax_ld, img="wax")
+     ld=[crumbs_ld([("/", "Home"), ("/enhancements", "Enhancements"), ("/waxing", "Waxing")])] + wax_ld, img="wax")
 
 # ------------------------------------------------------------------ experiences
 exp_cards = "".join(card(p, t, i, b, "Experience") for p, _, t, i, b in EXPERIENCES)
@@ -528,11 +529,23 @@ page("/experiences", "Browse Experiences | Omega Beauty & Wellness",
     <div class="btns"><a class="btn" {x(SERVICES_URL)}>Book now</a><a class="btn ghost" {x(GIFT)}>Gift cards</a></div></div>
 </section>
 <section><div class="wrap"><div class="head"><div><div class="eyebrow">Experiences</div><h2>Luxury day spa</h2></div></div><div class="cards">{exp_cards}</div></div></section>
-<section><div class="wrap"><div class="head"><div><div class="eyebrow">Enhancements</div><h2>World-class skincare &amp; beauty</h2></div></div><div class="cards">{enh_cards}</div></div></section>
+<section><div class="wrap"><div class="head"><div><div class="eyebrow">Enhancements</div><h2>World-class skincare &amp; beauty</h2></div><a class="link" href="/enhancements">Browse all enhancements</a></div><div class="cards">{enh_cards}</div></div></section>
 <section class="bg-linen"><div class="wrap"><div class="head"><div><div class="eyebrow">Our ambiance</div><h2>Made for slowing down</h2></div><a class="link" href="/facilities">See our facilities</a></div>
   <div class="cards three">{amb}</div></div></section>
 {ways_section("")}{cta_band()}''',
      ld=[crumbs_ld([("/", "Home"), ("/experiences", "Experiences")])], img="ultimate-head-spa")
+
+# ------------------------------------------------------------------ enhancements
+page("/enhancements", "Enhancements | Omega Beauty & Wellness",
+     "Beauty enhancements at Omega Beauty & Wellness in Cincinnati: brows and lashes, permanent makeup, liquid microneedling, hair restoration, scalp care, spray tans and waxing.",
+     f'''<section class="page-hero plain">
+  <div class="txt"><div class="eyebrow">Enhancements at Omega</div><h1>World-class skincare &amp; beauty</h1>
+    <p class="lede">Beauty and technical services using the best methods and products available, from Cincinnati's most beautiful brows to results-driven skin and scalp care.</p>
+    <div class="btns"><a class="btn" {x(BOOK)}>Book now</a><a class="btn ghost" {x(BOOK)}>Free consultation</a></div></div>
+</section>
+<section><div class="wrap"><div class="head"><div><div class="eyebrow">Enhancements</div><h2>Find your enhancement</h2></div><a class="link" href="/experiences">Browse experiences</a></div><div class="cards">{enh_cards}</div></div></section>
+{ways_section()}{cta_band()}''',
+     ld=[crumbs_ld([("/", "Home"), ("/enhancements", "Enhancements")])], img="lashlift-tint")
 
 # ------------------------------------------------------------------ home
 GALLERY = ["gallery-4", "japanese-head-spa", "gallery-5", "gallery-6", "omega-lobby", "gallery-8", "mom-s-day-out", "gallery-9", "gallery-10",
