@@ -47,13 +47,13 @@ GSC_VERIFY = "48OylPCPrHWo_mzTbVK4skcXrER1P2gzcCNfAjShv1U"
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 LOCATIONS = [
     {"id": "otr", "name": "Omega OTR", "area": "Over-the-Rhine", "street": "212 W 12th Street", "zip": "45202",
-     "map": "https://maps.app.goo.gl/oK6AVDF2fHSFvBCm7", "img": "otr-mediterranean-garden",
+     "map": "https://maps.app.goo.gl/oK6AVDF2fHSFvBCm7", "img": "otr-palm-hallway",
      "hours": [("09:00", "19:00")] * 6 + [("09:00", "16:00")],
      "blurb": "Mediterranean gardens in the middle of the city: old stone, dense greenery and rooms that open up for friends.",
      "notes": ["Double-check your GPS is taking you to Cincinnati, not the similar address in Covington.",
                "On-street parking is metered on the CINCYEZPARK app. There are also lots beneath Washington Park, on Elm and on Central."]},
     {"id": "west", "name": "Omega West", "area": "West Side", "street": "5981 Harrison Ave, Suite 4", "zip": "45248",
-     "map": "https://maps.app.goo.gl/3BAxCQtan8GGKRHy8", "img": "west-side-reception",
+     "map": "https://maps.app.goo.gl/3BAxCQtan8GGKRHy8", "img": "west-lobby-chairs",
      "hours": [("09:00", "20:00")] * 5 + [("09:00", "19:00"), ("09:00", "16:00")],
      "blurb": "A hometown favorite in Dent. Earthy, moody and serene, with all-private rooms and free parking out front.",
      "notes": ["Free lot parking directly in front of the spa."]},
@@ -551,12 +551,12 @@ page("/enhancements", "Enhancements | Omega Beauty & Wellness",
 GALLERY = ["gallery-4", "japanese-head-spa", "gallery-5", "gallery-6", "omega-lobby", "gallery-8", "mom-s-day-out", "gallery-9", "gallery-10",
            "gallery-11", "gallery-12", "gallery-13", "gallery-14", "gallery-15", "gallery-16", "gallery-17", "gallery-18", "gallery-19",
            "historic-architecture", "gallery-21", "day-spa-room", "gallery-23", "gallery-24", "gallery-25", "sounds-of-water"]
-def gallery_html(names):
+def gallery_html(names, alt="Inside Omega Beauty & Wellness"):
     out = ""
     for n in names:
         s = SIZES[n]
         full = f"/images/{n}-{s['widths'][-1]}.webp"
-        out += f'<button type="button" data-full="{full}" aria-label="View photo larger">{pic(n, "Inside Omega Beauty & Wellness", "(max-width: 560px) 50vw, 25vw")}</button>'
+        out += f'<button type="button" data-full="{full}" aria-label="View photo larger">{pic(n, alt, "(max-width: 560px) 50vw, 25vw")}</button>'
     return f'<div class="gallery">{out}</div>'
 
 pillars = "".join(card(p, t, i, b, m, "(max-width: 1000px) 50vw, 33vw") for p, t, i, b, m in [
@@ -622,39 +622,51 @@ def amen(title, text, imgs):
     return f'''<div class="split top" style="margin-bottom:clamp(56px,7vw,96px)">
       <div><h3 style="font-size:clamp(26px,3vw,36px);font-style:italic">{esc(title)}</h3><div class="copy" style="margin-top:18px">{paras(text)}</div></div>
       <div style="display:grid;grid-template-columns:repeat({max(1, len(imgs))},1fr);gap:12px">{ims}</div></div>'''
-fac_body = f'''<section class="page-hero plain">
-  <div class="txt"><div class="eyebrow">About</div><h1>Facilities</h1><p class="lede">Explore our spas and amenities.</p></div>
+OTR_GALLERY = ["otr-garden-shelf-wide", "otr-lounge", "otr-hallway-curtains", "otr-blowout-bar-wide", "otr-candle-wall", "otr-quiet-room-wide",
+               "otr-quiet-room-entrance", "otr-waterfall-garden", "otr-water-wall", "otr-red-light-room", "otr-retail-shelves", "otr-front-door"]
+WEST_GALLERY = ["west-lobby", "west-lobby-2", "west-reception-retail", "west-window-statue", "west-retail-wide", "west-water-wall",
+                "west-room-door", "west-blowout-station", "west-head-spa-halo"]
+def row3(items):
+    return '<div class="cards three">' + "".join(f'<figure style="margin:0">{pic(n, a, "(max-width: 520px) 100vw, 33vw", cls="crop45")}</figure>' for n, a in items) + "</div>"
+fac_body = f'''<section class="hero on-dark" style="padding:0">
+  {pic("otr-palm-hallway-wide", "Palm-lined hallway at Omega OTR", "100vw", eager=True)}
+  <div class="wrap"><div class="eyebrow">About</div><h1>Facilities</h1>
+    <p class="lede">Explore our spas and amenities: two Cincinnati escapes, one in Over-the-Rhine and one on the West Side.</p>
+    <div class="btns"><a class="btn" href="#otr">Omega OTR</a><a class="btn ghost" href="#west">Omega West</a></div></div>
 </section>
-<section>
+<section id="otr">
   <div class="wrap split">
-    <div class="media">{pic("otr-mediterranean-garden", "Mediterranean garden ambiance at Omega OTR", "(max-width: 860px) 100vw, 50vw")}</div>
+    <div class="media">{pic("otr-garden-shelf", "Mediterranean garden at Omega OTR", "(max-width: 860px) 100vw, 50vw")}</div>
     <div><div class="eyebrow">Omega OTR</div><h2 style="font-style:italic">Over-the-Rhine</h2>
       <div class="copy" style="margin-top:20px"><p>Our brand new facility in Over-The-Rhine is an escape in the city! The ambiance is best described as Mediterranean Gardens with old stone and dense greenery. Guests may choose between a private room or a shared room with friends.</p>
       <p>We embrace lush greenery and the healing properties of water at every turn. Day spa rooms are private for each guest with great care taken to create a deeply relaxing atmosphere.</p></div>
+      <p class="note" style="font-size:14px;color:var(--muted);margin-top:18px">{esc(LOCATIONS[0]["street"])}, Cincinnati, OH {LOCATIONS[0]["zip"]}</p>
       <div class="btns"><a class="btn ghost" {x(LOCATIONS[0]["map"])}>Get directions</a></div></div>
   </div>
-  <div class="wrap" style="margin-top:24px"><div class="cards three">
-    <div>{pic("day-spa-room", "Day spa service room at Omega OTR", "(max-width: 1000px) 50vw, 33vw")}</div>
-    <div>{pic("mediterranean-jungle-inspiration", "Mediterranean jungle inspiration", "(max-width: 1000px) 50vw, 33vw")}</div>
-    <div>{pic("couples-experience", "Couples experience room", "(max-width: 1000px) 50vw, 33vw")}</div></div></div>
+  <div class="wrap" style="margin-top:56px">{row3([("otr-facial-room-2", "Facial room at Omega OTR"), ("otr-quiet-room-lanterns", "The quiet room at Omega OTR"), ("otr-blowout-bar", "Blowout bar at Omega OTR")])}</div>
+  <div class="wrap" style="margin-top:56px"><div class="eyebrow">Inside Omega OTR</div>{gallery_html(OTR_GALLERY, "Inside Omega OTR")}</div>
 </section>
-<section class="bg-linen">
+<section class="bg-linen" id="west">
   <div class="wrap split">
     <div><div class="eyebrow">Omega West</div><h2 style="font-style:italic">West Side</h2>
       <div class="copy" style="margin-top:20px"><p>Our facility in Dent is a hometown favorite for West Siders. Opened in 2024 and featuring all-private rooms, you can always count on seeing friendly and familiar faces at Omega West. Conveniently located across from Cooper's Hawk and away from the hustle of downtown, this is a great place to unwind for a peaceful spa day.</p>
       <p>The ambiance here is earthy, moody and serene. While we can accommodate up to 5 clients at a time, the maximum possible is two in one room and only upon request.</p></div>
+      <p class="note" style="font-size:14px;color:var(--muted);margin-top:18px">{esc(LOCATIONS[1]["street"])}, Cincinnati, OH {LOCATIONS[1]["zip"]} · Free parking out front</p>
       <div class="btns"><a class="btn ghost" {x(LOCATIONS[1]["map"])}>Get directions</a></div></div>
-    <div class="media">{pic("west-side-reception", "Reception at Omega West", "(max-width: 860px) 100vw, 50vw")}</div>
+    <div class="media">{pic("west-lobby-chairs", "Lobby at Omega West", "(max-width: 860px) 100vw, 50vw")}</div>
   </div>
+  <div class="wrap" style="margin-top:56px">{row3([("west-front-desk", "Front desk at Omega West"), ("west-hallway", "Hallway at Omega West"), ("west-head-spa-room", "Head spa room at Omega West")])}</div>
+  <div class="wrap" style="margin-top:56px"><div class="eyebrow">Inside Omega West</div>{gallery_html(WEST_GALLERY, "Inside Omega West")}</div>
 </section>
 <section>
   <div class="wrap">
     <div class="head"><div><div class="eyebrow">Amenities</div><h2>The little things are the big things</h2></div></div>
-    {amen("Spa rooms", ["When you have a spa day at Omega, you will enjoy your service in a private room. Our rooms at OTR are also joinable for a shared experience.", "Climb onto a comfy heated spa bed, wrapped in warm blankets. The lights dim low while you drift off to soothing sounds and melodies."], [("private-rooms", "Private spa room")])}
-    {amen("Quiet room", ["Begin your sensory reset in our quiet room before you begin your appointment. Enjoy tea and snacks in a tranquil and relaxing atmosphere. Please note the Quiet Room is currently an OTR exclusive."], [("quiet-room", "The quiet room at Omega OTR")])}
-    {amen("Blow-out stations", ["Need to look put-together after your appointment? All good! Feel free to use our blowout stations to style your hair before you go.", "We also offer blowout and styling service, bookable standalone or combined with another service such as the Japanese Head Spa."], [("blowout-station", "Blowout station"), ("blowout-station-2", "Blowout station products")])}
-    {amen("Sensory detail", ["The smells are what keep us coming back. We use a host of organics that burst with fragrance. Bergamot, sage and citrus calm the nerve while leaving you feeling fresh and reset. Spa services use steam and alternate heat and cool to bring your senses to life."], [])}
-    {amen("At-home products", ["We have spent years curating a selection of the all-around best products for your face and body. Let us help you create a healthy regimen with products we know and trust to work.", "Want to have a professional take a look and make some recommendations? Schedule a free skincare consultation and one of our estheticians will help you find the products that will help your skin the most."], [("at-home-products", "Skincare products at Omega"), ("at-home-products-2", "Retail shelf at Omega")])}
+    {amen("Spa rooms", ["When you have a spa day at Omega, you will enjoy your service in a private room. Our rooms at OTR are also joinable for a shared experience.", "Climb onto a comfy heated spa bed, wrapped in warm blankets. The lights dim low while you drift off to soothing sounds and melodies."], [("otr-facial-room", "Private spa room at Omega OTR"), ("otr-treatment-room", "Treatment room at Omega OTR")])}
+    {amen("Quiet room", ["Begin your sensory reset in our quiet room before you begin your appointment. Enjoy tea and snacks in a tranquil and relaxing atmosphere. Please note the Quiet Room is currently an OTR exclusive."], [("otr-quiet-room", "The quiet room at Omega OTR"), ("otr-quiet-room-lamp", "Salt lamp in the quiet room")])}
+    {amen("Blow-out stations", ["Need to look put-together after your appointment? All good! Feel free to use our blowout stations to style your hair before you go.", "We also offer blowout and styling service, bookable standalone or combined with another service such as the Japanese Head Spa."], [("otr-blowout-bar", "Blowout stations at Omega OTR"), ("west-blowout-station", "Blowout station at Omega West")])}
+    {amen("Sensory detail", ["The smells are what keep us coming back. We use a host of organics that burst with fragrance. Bergamot, sage and citrus calm the nerve while leaving you feeling fresh and reset. Spa services use steam and alternate heat and cool to bring your senses to life."], [("otr-candle-wall", "Candles and aromatherapy at Omega OTR")])}
+    {amen("At-home products", ["We have spent years curating a selection of the all-around best products for your face and body. Let us help you create a healthy regimen with products we know and trust to work.", "Want to have a professional take a look and make some recommendations? Schedule a free skincare consultation and one of our estheticians will help you find the products that will help your skin the most."], [("otr-retail-wall", "Skincare products at Omega OTR"), ("west-retail-shelves", "Skincare products at Omega West")])}
+    <p class="fine" style="text-align:right;margin:0">Facility photography by Sophie Seay Photography</p>
   </div>
 </section>
 {locations_section()}
@@ -662,7 +674,7 @@ fac_body = f'''<section class="page-hero plain">
 {cta_band()}'''
 page("/facilities", "Facilities | Omega Beauty & Wellness",
      "Take a look inside Omega Beauty & Wellness and see what your spa day will be like. Luxury day spa accommodations at both Cincinnati locations: Over-the-Rhine and the West Side.",
-     fac_body, ld=[crumbs_ld([("/", "Home"), ("/facilities", "Facilities")])] + [spa_ld(l) for l in LOCATIONS], img="otr-mediterranean-garden")
+     fac_body, ld=[crumbs_ld([("/", "Home"), ("/facilities", "Facilities")])] + [spa_ld(l) for l in LOCATIONS], img="otr-palm-hallway-wide")
 
 # ------------------------------------------------------------------ team
 MICHELE = ["Michele is the visionary founder of Omega, a beauty brand she launched in 2019 with a single service and a limitless belief in what was possible. What began with permanent makeup quickly grew into a multi‑location, award‑winning company known for artistry, education, and an unwavering commitment to natural beauty. Michele’s signature brow technique has earned her widespread recognition for creating the most natural‑looking results in the industry, and her dedication to excellence has helped Omega become a trusted name in esthetics.",
