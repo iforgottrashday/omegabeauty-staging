@@ -5,7 +5,15 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
  'sections': [{'type': 'menu',
                'title': 'Services',
                'intro': [],
-               'items': [{'name': 'The Royal Head Spa Ritual',
+               'items': [{'name': 'The Grand Head Spa',
+                          'price': '$199',
+                          'dur': '90 min',
+                          'desc': ['Our most pampering head spa, with extra time and extra touches. This is the head '
+                                   'spa for when you want the works. We give your scalp, mind and body twice the '
+                                   'time and twice the attention, and we don’t rush any part of it.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'west-head-spa-halo'},
+                         {'name': 'The Royal Head Spa Ritual',
                           'price': '$250',
                           'dur': '90 min',
                           'desc': ['Our most comprehensive head spa service. A 90-minute ritual for the scalp and '
@@ -40,6 +48,14 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
                                    'and short hair.'],
                           'book': 'https://booking.omegabeautycincy.com',
                           'img': 'mens'},
+                         {'name': 'The Extension Comfort Head Spa',
+                          'price': '$155',
+                          'dur': '60 min',
+                          'desc': ['The traditional Head Spa experience modified for clients with hair extensions. A '
+                                   '60-minute ritual for the scalp and face. Features scalp analysis, purifying deep '
+                                   'cleanse, intentional scalp massage, aromatherapy and halo waterfall rinse.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'west-head-spa-halo-2'},
                          {'name': 'The Junior Head Spa Ritual',
                           'price': '$80',
                           'dur': '45 min',

@@ -14,7 +14,8 @@ PAGE = {'hero': {'title': 'Permanent Makeup', 'sub': 'Nail the look. Every singl
            'through the options for your desired look and skin type.'],
  'sections': [{'type': 'menu',
                'title': 'Services',
-               'intro': [],
+               'intro': ['Every permanent makeup journey starts with a free 15-minute virtual consultation with '
+                         'Michele. Book it online and she’ll call you at your appointment time.'],
                'items': [{'name': 'Microblading',
                           'price': '$525',
                           'dur': '2 hours',
@@ -67,7 +68,33 @@ PAGE = {'hero': {'title': 'Permanent Makeup', 'sub': 'Nail the look. Every singl
                                    'lipstick application. See booking page for discounted price on touch-ups and '
                                    'yearly maintenance.'],
                           'book': 'https://booking.omegabeautycincy.com',
-                          'img': 'lipblushing'}]}],
+                          'img': 'lipblushing'}]},
+              {'type': 'menu',
+               'title': 'Touch-Ups',
+               'intro': ['Touch-ups keep your brows and lips crisp and fresh. Had your brows done by another artist? '
+                         'Book the free virtual consultation before your touch-up.'],
+               'items': [{'name': 'Lip Blushing Touch-Up',
+                          'price': '$150',
+                          'dur': '90 min · within 6 months',
+                          'desc': ['Touch up spots or change your color. This applies only to lip blushing '
+                                   'originally performed at Omega Beauty; we can’t work over another artist’s lip '
+                                   'blush.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'lipblushing'},
+                         {'name': 'Annual Touch-Up (Omega Client)',
+                          'price': '$375',
+                          'dur': '90 min',
+                          'desc': ['An annual touch-up for microblading, microblading + shading, ombre powder brows '
+                                   'or lip blushing originally done by Michele. One session.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'microblading'},
+                         {'name': 'Annual Touch-Up (From Another Artist)',
+                          'price': '$475',
+                          'dur': '1 hr 45 min',
+                          'desc': ['For microblading, microblading + shading or ombre powder brows originally done '
+                                   'by another artist. Please book the free consultation first. One session.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'ombre'}]}],
  'path': '/permanentmakeup',
  'seo_title': 'Permanent Makeup | Omega Beauty & Wellness',
  'desc': "Omega Beauty & Wellness is Cincinnati's leader in permanent makeup. Microblading, PMU, lip blushing and "

@@ -62,6 +62,14 @@ PAGE = {'hero': {'title': 'Brow & Lash Treatments', 'sub': "Cincinnati's most be
                                    'weeks.'],
                           'img': 'browlam',
                           'book': 'https://booking.omegabeautycincy.com'},
+                         {'name': 'Omega Lip Plumping',
+                          'price': '$65',
+                          'dur': '30 min',
+                          'desc': ['Hydrates, smooths, and visibly plumps the lips using targeted nano infusion '
+                                   'technology and plumping serums. Results last up to 10 days with no pain, '
+                                   'inflammation, or downtime — perfect for regular refreshes every 1–2 weeks.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'lipblushing'},
                          {'name': 'Classic Lash Extensions',
                           'price': 'Full set $175',
                           'dur': 'Full set 90 min · 2-week fill $70 · 3-week fill $85',
@@ -72,13 +80,15 @@ PAGE = {'hero': {'title': 'Brow & Lash Treatments', 'sub': "Cincinnati's most be
                          {'name': 'Hybrid Lash Extensions',
                           'price': 'Full set $225',
                           'dur': 'Full set 120 min · 2-week fill $85 · 3-week fill $100',
-                          'desc': ['The perfect blend of natural and drama. A mix of classic lashes and volume fans. Length and style completely customizable.'],
+                          'desc': ['The perfect blend of natural and drama. A mix of classic lashes and volume fans. '
+                                   'Length and style completely customizable.'],
                           'img': 'hybrid-lash-extensions',
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Volume Lash Extensions',
                           'price': 'Full set $275',
                           'dur': 'Full set 120 min · 2-week fill $105 · 3-week fill $130',
-                          'desc': ['Full send on the drama! Handmade fans applied to each individual lash. Length and style completely customizable.'],
+                          'desc': ['Full send on the drama! Handmade fans applied to each individual lash. Length '
+                                   'and style completely customizable.'],
                           'book': 'https://booking.omegabeautycincy.com',
                           'img': 'volume-lash-extensions'}]},
               {'type': 'text',

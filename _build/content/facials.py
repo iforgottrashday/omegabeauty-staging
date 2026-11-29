@@ -6,9 +6,9 @@ PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peel
            'techniques and high-performance skincare.'],
  'sections': [{'type': 'menu',
                'title': 'Skin Treatments',
-               'intro': ["Improve the condition and appearance of the skin with facials tailored to your skin's "
-                         'unique needs. Our expert estheticians provide advanced skincare treatments to target a '
-                         'variety of skin concerns. Discover why Omega has the best facials in Cincinnati!'],
+               'intro': ['Not sure where to start? Book a 30-minute skin care consultation. We’ll look at your skin, '
+                         'listen to what you love and what you’d like to change, then suggest the treatments and '
+                         'products that will help most. The $50 deposit goes toward your first service.'],
                'items': [{'name': 'Glass Skin Facial',
                           'price': '$199',
                           'desc': ['Designed to deeply cleanse, lift, and hydrate the skin through dermaplaning, '
@@ -56,6 +56,26 @@ PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peel
                           'img': 'intense-hydration',
                           'book': 'https://booking.omegabeautycincy.com',
                           'dur': '60 min'},
+                         {'name': 'Skin Food Facial',
+                          'price': '$165',
+                          'dur': '60 min',
+                          'desc': ['A nutrient‑dense, fully organic facial designed to “feed” the skin with '
+                                   'whole‑plant actives, cold‑pressed oils, and bioavailable vitamins. Every step '
+                                   'focuses on replenishing, restoring, and strengthening the skin barrier using '
+                                   'ingredients that come directly from nature — nothing synthetic, nothing harsh, '
+                                   'just pure skin nutrition.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'red-jelly-mask-facial'},
+                         {'name': 'Tea & Honey Facial',
+                          'price': '$165',
+                          'dur': '75 min · Omega West only',
+                          'desc': ['Immerse your skin in a warm, organic ritual that both awakens and calms. Our Tea '
+                                   '& Honey Facial blends antioxidant‑rich teas with the healing sweetness of raw '
+                                   'honey to create a deeply soothing, sensory experience. Gentle warmth, natural '
+                                   'botanicals, and soft aromatic notes work together to hydrate, comfort, and '
+                                   'restore balance.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'west-treatment-room'},
                          {'name': 'Spa Facial',
                           'price': '$125',
                           'desc': ['Designed to deeply cleanse, exfoliate, and nourish the skin while providing '
@@ -63,6 +83,20 @@ PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peel
                           'book': 'https://booking.omegabeautycincy.com',
                           'dur': '60 min',
                           'img': 'spa-facial'},
+                         {'name': 'Dermaplane Facial',
+                          'price': '$130',
+                          'dur': '60 min',
+                          'desc': ['Designed to gently remove dead skin and peach fuzz for a smoother, brighter, '
+                                   'instantly refreshed complexion.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'facial-skin-treatment-hands'},
+                         {'name': 'Bearcat Facial',
+                          'price': '$90',
+                          'dur': '45 min',
+                          'desc': ['In and out between classes: the Bearcat Facial pairs dermaplaning with a fast '
+                                   'facial for an instant college-ready glow.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'otr-facial-in-progress'},
                          {'name': 'Back Facial',
                           'price': '$125',
                           'desc': ['Designed to deeply cleanse, exfoliate, and clarify the back while targeting '
@@ -126,11 +160,8 @@ PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peel
                           'dur': '60 min'}]},
               {'type': 'menu',
                'title': 'Chemical Peels',
-               'intro': ['Chemical peels come in different strengths to meet you where you are for a brighter, more '
-                         "youthful complexion. Wanting to glow up for a big event this evening? We've got you: try a "
-                         'Red Carpet peel for quick results with zero downtime. Looking to treat more stubborn skin '
-                         'concerns like hyperpigmentation and uneven skin tone? Still got you: Reparative chemical '
-                         'peels work deeper in the skin for a more intense treatment with long-lasting results.'],
+               'intro': ['The Reparative Chemical Peel begins with a 30-minute consultation. A $50 deposit is '
+                         'required and is applied to your peel.'],
                'items': [{'name': 'Red Carpet Chemical Peel',
                           'price': '$100',
                           'dur': '30 min',

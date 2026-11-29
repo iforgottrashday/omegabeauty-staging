@@ -9,31 +9,14 @@ PAGE = {'hero': {'title': 'Day Packages',
                'items': [{'name': 'Full Spa Day',
                           'price': '$500',
                           'dur': '4 hours',
-                          'desc': ['Give yourself a full day of head-to-toe pampering. You’ll unwind with a '
-                                   '60-minute Swedish Massage, sink into a 45-minute Foot Spa, drift off during a '
-                                   '60-minute Japanese Head Spa, and finish glowing after a 60-minute Spa Facial. '
-                                   'That’s nearly four hours of pure relaxation, and you’ll walk out feeling '
-                                   'completely renewed from head to toe.'],
+                          'desc': ['Give yourself a full day of head-to-toe pampering: a 60-minute Spa Facial, a '
+                                   '60-minute Japanese Head Spa and a 45-minute Foot Spa, plus your choice of a '
+                                   '60-minute Swedish Massage or 60 minutes of Scratch Therapy. That’s about four '
+                                   'hours of pure bliss.',
+                                   'Full Spa Days are booked by phone so we can line up your rooms and providers. '
+                                   'Call us and tell us which version you’d like.'],
                           'note': 'Call to Book',
                           'img': 'hot-stone-massage'},
-                         {'name': 'Queen of the Day',
-                          'price': '$250',
-                          'desc': ['Our Queen of the Day package is a full‑body, full‑spirit reset that blends our '
-                                   'luxury spa facial with a deeply relaxing Swedish massage.'],
-                          'note': 'Call to Book',
-                          'img': 'neck-massage-therapy'},
-                         {'name': 'The Big Gift',
-                          'price': '$350',
-                          'desc': ['The gift everyone wants. This luxurious experience begins with a deeply '
-                                   'hydrating facial. The journey continues with our signature Japanese Head Spa '
-                                   'ritual, inspired by traditional wellness practices and enhanced with modern '
-                                   'innovations such as sensory aromas and oxygenated cleansing. Finish off the '
-                                   'service with our LED Light therapy designed to calm inflammation, boost '
-                                   'collagen, and restore a healthy glow. Together, these treatments create a '
-                                   'multi‑sensory escape that replenishes the skin, renews the scalp, and envelops '
-                                   'you in warmth and tranquility—perfect for a luxurious winter reset.'],
-                          'img': 'service-candid-2',
-                          'book': 'https://booking.omegabeautycincy.com'},
                          {'name': "Mom's Day Out",
                           'price': '$335',
                           'dur': '2 hr 45 min',
@@ -67,8 +50,18 @@ PAGE = {'hero': {'title': 'Day Packages',
                                    'and at peace.'],
                           'book': 'https://booking.omegabeautycincy.com',
                           'img': 'dry-head-spa'},
+                         {'name': 'Head to Toe Reset',
+                          'price': '$240',
+                          'dur': '1 hr 45 min',
+                          'desc': ['A full head‑to‑toe reset. Your service begins with our Japanese Head Spa — a '
+                                   'gentle scalp cleanse, exfoliation, and relaxing massage using warm towels, '
+                                   'aromatherapy, and targeted scalp serums. After the Head Spa, you transition into '
+                                   'a restorative Foot Spa with a warm soak, exfoliation, and a customized lower‑leg '
+                                   'and foot massage.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'japanese-head-spa'},
                          {'name': 'Lash and Brow Package',
-                          'price': '$255',
+                          'price': '$220',
                           'desc': ['Elevate your look with our Lash & Brow Perfecting Package, designed to frame and '
                                    'brighten your features. This treatment includes a brow lamination and tint for '
                                    'fuller, defined brows, a Korean lash lift and tint to enhance natural length and '

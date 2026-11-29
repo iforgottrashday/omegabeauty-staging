@@ -578,7 +578,7 @@ page("/add-ons", "Add-Ons | Omega Beauty & Wellness",
      ld=[crumbs_ld([("/", "Home"), ("/experiences", "Experiences"), ("/add-ons", "Add-Ons")])], img="add-ons-head-spa")
 
 # ------------------------------------------------------------------ waxing
-WAX = [("Facial Waxing", [("Brow Wax and Shape Up", "$35"), ("Chin Wax", "$15"), ("Lip Wax", "$15")]),
+WAX = [("Facial Waxing", [("Brow Wax and Shape Up", "$35")]),
        ("Body Waxing", [("Leg Wax – Full", "$85"), ("Leg Wax – Half", "$50"), ("Underarm Wax", "$30")]),
        ("Bikini & Brazilian Waxing", [("Bikini Wax", "$50"), ("Brazilian Wax", "$65")])]
 cols = "".join(f'<div><h3>{esc(t)}</h3><ul class="pricelist">{"".join(f"<li><span>{esc(n)}</span><span>{p}</span></li>" for n, p in items)}</ul></div>' for t, items in WAX)
