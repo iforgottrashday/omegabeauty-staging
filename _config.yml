@@ -1,0 +1,6 @@
+# GitHub Pages (staging). Folders starting with _ (_build, _src) are never published.
+exclude:
+  - CLAUDE.md
+  - SETUP.md
+  - GO-LIVE.md
+  - .build-manifest.json

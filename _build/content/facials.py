@@ -1,0 +1,226 @@
+"""Content for /facials. Imported from Wix; edit freely, then run python3 _build/build.py"""
+
+PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peels and sculpting'},
+ 'intro': ['Pamper your skin with the luxury it deserves at Omega Beauty. Our wide range of facial treatments target '
+           'concerns like acne, dehydration, dullness, sensitivity, fine lines, and uneven texture, using advanced '
+           'techniques and high-performance skincare.'],
+ 'sections': [{'type': 'menu',
+               'title': 'Skin Treatments',
+               'intro': ["Improve the condition and appearance of the skin with facials tailored to your skin's "
+                         'unique needs. Our expert estheticians provide advanced skincare treatments to target a '
+                         'variety of skin concerns. Discover why Omega has the best facials in Cincinnati!'],
+               'items': [{'name': 'Glass Skin Facial',
+                          'price': '$199',
+                          'desc': ['Designed to deeply cleanse, lift, and hydrate the skin through dermaplaning, '
+                                   'microcurrent technology, and soothing massage for a flawless, glass‑skin glow.'],
+                          'img': 'glass',
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '90 min'},
+                         {'name': 'Omega Signature Facial',
+                          'price': '$165 / $195',
+                          'desc': ['Designed as a completely customized facial experience tailored to your skin’s '
+                                   'unique needs in the moment. A 60 or 90 minute adaptive ritual where your '
+                                   'esthetician curates every step—from exfoliation and targeted treatments to '
+                                   'massage and advanced modalities—for a fully personalized, intentional treatment '
+                                   'that delivers exactly what your complexion needs that day.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '60 min / 90 min',
+                          'img': 'signature'},
+                         {'name': 'LED Light Therapy',
+                          'price': '$40',
+                          'desc': ['LED Light Therapy is a painless, non-invasive treatment that helps achieve a '
+                                   'wide range of goals to boost skin health and radiance. The treatment is adjusted '
+                                   'for each client to deliver what your skin needs such as calming of inflammation, '
+                                   'stimulating collagen production, reducing the appearance of fine lines, '
+                                   'improving acne or smoothing uneven tone. Treatment itself lasts 20 minutes so it '
+                                   'is best enjoyed when paired with another service such as a facial, Japanese Head '
+                                   'Spa or Day Package.',
+                                   'HOW TO BOOK WITH ANOTHER SERVICE: First Select this service and then choose “Add '
+                                   'Another Service” below. Select from any service or package on our menu before '
+                                   'moving on to provider selection. Interested in dramatic long-term results? Ask '
+                                   'during your visit about incorporating LED light therapy into a treatment plan.'],
+                          'img': 'led',
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '30 min'},
+                         {'name': 'Brightening Facial',
+                          'price': '$165',
+                          'desc': ['Designed to revitalize dull, dry skin with vitamin‑rich exfoliation and targeted '
+                                   'brightening therapy.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '75 min',
+                          'img': 'brightening'},
+                         {'name': 'Intense Hydration Facial',
+                          'price': '$165',
+                          'desc': ['Designed to flood the skin with deep, lasting moisture to revive dryness and '
+                                   'restore soft, supple radiance.'],
+                          'img': 'intense-hydration',
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '60 min'},
+                         {'name': 'Spa Facial',
+                          'price': '$125',
+                          'desc': ['Designed to deeply cleanse, exfoliate, and nourish the skin while providing '
+                                   'full‑body relaxation. Includes elevated face, neck and chest massage.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '60 min',
+                          'img': 'spa-facial'},
+                         {'name': 'Back Facial',
+                          'price': '$125',
+                          'desc': ['Designed to deeply cleanse, exfoliate, and clarify the back while targeting '
+                                   'congestion, breakouts, and uneven texture.'],
+                          'img': 'backfacial',
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '60 min'},
+                         {'name': 'Acne Facial',
+                          'price': '$125',
+                          'desc': ['Designed to target breakouts, balance oily skin, and calm inflammation through '
+                                   'deep cleansing, gentle exfoliation, and thorough extractions.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '60 min',
+                          'img': 'acne'},
+                         {'name': 'Calm Skin Facial',
+                          'price': '$145',
+                          'desc': ['Designed for delicate, reactive, and rosacea‑prone skin, calming redness, '
+                                   'reducing inflammation, and strengthening the skin’s natural barrier.'],
+                          'img': 'calm-skin',
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '60 min'},
+                         {'name': "Gentleman's Facial",
+                          'price': '$125',
+                          'desc': ['Designed to address shaving irritation, clogged pores, and rough texture with '
+                                   'deep cleansing, exfoliation, and soothing relief.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '60 min',
+                          'img': 'gentleman'},
+                         {'name': 'The Omega Man',
+                          'price': '$150',
+                          'desc': ['Designed to restore clarity, refine texture, and sharpen your look with a '
+                                   'powerful deep‑cleansing facial followed by a precise brow trim and tweeze.'],
+                          'img': 'omega-man',
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '75 min'}]},
+              {'type': 'menu',
+               'title': 'Face Sculpting',
+               'intro': ['Re-shape and tone the face with non-invasive face sculpting techniques including gua sha '
+                         'and microcurrent to give the skin a more lifted appearance.'],
+               'items': [{'name': 'Gua Sha Facial',
+                          'price': '$125',
+                          'desc': ['Designed to reduce puffiness, sculpt facial contours, and boost circulation '
+                                   'through the gentle, rhythmic use of jade or rose quartz tools.'],
+                          'img': 'guasha',
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '60 min'},
+                         {'name': 'Advanced Sculpting Facial',
+                          'price': '$199',
+                          'desc': ['Designed to lift, tone, and rejuvenate the skin through microcurrent muscle '
+                                   'sculpting, facial massage and the contour‑defining art of Gua Sha.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '75 min',
+                          'img': 'adv-sculpt'},
+                         {'name': 'Face Yoga',
+                          'price': '$150',
+                          'desc': ['Designed to activate and strengthen facial and neck muscles through targeted '
+                                   'exercises and therapeutic massage techniques, naturally lifting, toning, and '
+                                   'rejuvenating the skin.'],
+                          'img': 'faceyoga',
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'dur': '60 min'}]},
+              {'type': 'menu',
+               'title': 'Chemical Peels',
+               'intro': ['Chemical peels come in different strengths to meet you where you are for a brighter, more '
+                         "youthful complexion. Wanting to glow up for a big event this evening? We've got you: try a "
+                         'Red Carpet peel for quick results with zero downtime. Looking to treat more stubborn skin '
+                         'concerns like hyperpigmentation and uneven skin tone? Still got you: Reparative chemical '
+                         'peels work deeper in the skin for a more intense treatment with long-lasting results.'],
+               'items': [{'name': 'Red Carpet Chemical Peel',
+                          'price': '$100',
+                          'desc': ['This event ready peel delivers instant hydration, exfoliation, and brightening '
+                                   'with no downtime, improving fine lines, radiance, texture, and discoloration for '
+                                   'a smooth, luminous complexion.'],
+                          'img': 'red-carpet-chem',
+                          'book': 'https://booking.omegabeautycincy.com'},
+                         {'name': 'Reparative Chemical Peel',
+                          'price': '$250',
+                          'desc': ['The Smart TCA Peel by SkinCeuticals is a powerful superficial peel that deeply '
+                                   'exfoliates dull, damaged skin to reveal a smoother, brighter, more even‑toned '
+                                   'complexion.'],
+                          'book': 'https://booking.omegabeautycincy.com',
+                          'img': 'reparative-chem-peel'}]},
+              {'type': 'text',
+               'title': 'What to Expect',
+               'intro': ['Once we get you checked in, your esthetician will come meet you in the lobby and bring you '
+                         'back to your service area. They will do quick consultation which includes a skin analysis. '
+                         'This is to determine what your skin needs and which products are best suited for you (No '
+                         'upcharge! Products are included). You are then given a spa gown to change into. When you '
+                         'return, we will have you relax on your spa bed to begin service.',
+                         'Each of our facials use methods and products that have been designed for the best '
+                         'experience and results possible. Your experience starts with a cleanse followed by a cozy '
+                         'steamed towel to open the pores and then a thorough regimen, whether it be to repair, '
+                         'sculpt or peel.',
+                         'In addition to being a relaxing experience, facials are a great opportunity to reset your '
+                         'own at-home care regimen from a clean starting point. Your esthetician will offer '
+                         'suggestions on how to best care for your skin. This might includes products, methods or '
+                         'services.'],
+               'items': []},
+              {'type': 'text',
+               'title': 'Things You Should Know',
+               'intro': [],
+               'items': [{'term': 'Arrival',
+                          'text': 'Please arrive 15 minutes before your scheduled appointment time. This allows you '
+                                  'plenty of time to fill out your client intake form and to meet your esti!'},
+                         {'term': 'Skin Sensitivity',
+                          'text': 'Inform your esthetician about any skin conditions, allergies, or sensitivities '
+                                  'you may have. This helps us tailor the facial to your specific needs and avoid '
+                                  'any potential irritants.'},
+                         {'term': 'Medical History',
+                          'text': 'If you have any medical conditions or are on any medications, inform your '
+                                  'esthetician before the facial. Certain health issues or medications can affect '
+                                  'how your skin reacts to treatments.'},
+                         {'term': 'Avoid Sun Exposure',
+                          'text': "Don't get me wrong, we all love our sun but it is best to avoid direct exposure "
+                                  'before and after a facial, as sunburnt or overly tanned skin can be more '
+                                  'sensitive and prone to irritation during your treatment.'},
+                         {'term': 'Makeup Removal',
+                          'text': 'Arrive at the appointment with a fresh face, free from makeup and other skincare '
+                                  "products. This ensures your esthetician can effectively assess your skin's needs "
+                                  'and perform the facial properly.'},
+                         {'term': 'Hydration',
+                          'text': "Stay well-hydrated before and after the facial to optimize your skin's "
+                                  'receptiveness to treatments and promote healing and rejuvenation.'},
+                         {'term': 'Downtime',
+                          'text': 'Some facials may cause temporary redness or mild irritation, so for more invasive '
+                                  "treatments it's good to schedule your facial when you can allow your skin to rest "
+                                  'afterward if needed.'},
+                         {'term': 'Communicate Preferences',
+                          'text': "Don't hesitate to communicate your preferences during the facial. If a particular "
+                                  'product or technique feels uncomfortable, not enough pressure, whatever it may '
+                                  'be, we are here to pamper YOU!'},
+                         {'term': 'Relax',
+                          'text': 'Finally, relax and enjoy the experience! Facials are meant to be soothing and '
+                                  'rejuvenating, so take this time to unwind and indulge in some self-care.'}]},
+              {'type': 'text',
+               'title': 'Benefits',
+               'intro': ['A facial offers a range of benefits, including:'],
+               'items': [{'term': 'Skin Health',
+                          'text': 'Through deep cleansing, exfoliation, and targeted treatment masks, a facial '
+                                  'supports overall skin health by removing impurities and replenishing essential '
+                                  'nutrients.'},
+                         {'term': 'Stress Relief',
+                          'text': 'The calming environment and gentle facial massage help ease tension, reduce '
+                                  'stress, and promote a sense of full‑body relaxation.'},
+                         {'term': 'Improved Circulation',
+                          'text': 'Facial massage stimulates blood flow, enhancing oxygen and nutrient delivery to '
+                                  'the skin. This supports a brighter complexion and encourages natural healing.'},
+                         {'term': 'Detoxification',
+                          'text': 'By clearing buildup from pores and removing dead skin cells, a facial detoxifies '
+                                  'the skin, helping maintain clarity, balance, and a healthier barrier.'},
+                         {'term': 'Enhanced Skin Texture',
+                          'text': 'Regular treatments improve the skin’s texture and appearance by boosting '
+                                  'softness, smoothness, and overall radiance.'},
+                         {'term': 'Targeted Concerns',
+                          'text': 'Customized serums and treatment steps address specific concerns such as dryness, '
+                                  'sensitivity, acne, or signs of aging, supporting long‑term skin improvement.'}]}],
+ 'about_title': 'More About Facials',
+ 'path': '/facials',
+ 'seo_title': 'Facials, Peels and Sculpting | Omega Beauty & Wellness',
+ 'desc': 'Omega is home of world class facials, face sculpting and chemical peels right in Cincinnati Ohio. Brighten '
+         'and nourish in a tranquil and luxurious setting.'}
