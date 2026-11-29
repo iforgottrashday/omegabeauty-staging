@@ -757,11 +757,11 @@ page("/omegateam", "Meet the Team | Omega Beauty & Wellness",
      f'''<section class="page-hero plain"><div class="txt"><div class="eyebrow">About</div><h1>Our team</h1>
   <p class="lede">The people behind every quiet hour.</p></div></section>
 <section><div class="wrap person">
-  {pic("michele-silvers", "Michele Silvers, owner of Omega Beauty & Wellness", "(max-width: 860px) 100vw, 380px")}
+  {pic("michele-silvers", "Michele Silvers, owner of Omega Beauty & Wellness", "(max-width: 860px) 100vw, 380px", focus="50% 35%")}
   <div><h2 style="font-style:italic">Michele Silvers</h2><div class="role">Owner &amp; founder</div><div class="copy">{paras(MICHELE)}</div></div>
 </div></section>
 <section class="bg-linen"><div class="wrap person">
-  {pic("quinn-webster", "Quinn Webster, general manager of Omega Beauty & Wellness", "(max-width: 860px) 100vw, 380px")}
+  {pic("quinn-webster", "Quinn Webster, general manager of Omega Beauty & Wellness", "(max-width: 860px) 100vw, 380px", focus="50% 35%")}
   <div><h2 style="font-style:italic">Quinn Webster</h2><div class="role">General manager</div>
     <p class="copy">Quinn keeps both spas running beautifully, from OTR to the West Side.</p></div>
 </div></section>
