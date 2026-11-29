@@ -112,6 +112,9 @@ em, .it { font-style: italic; }
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
   .mbar .btn { min-height: 46px; padding: 0 10px; }
   body { padding-bottom: 72px; }
+  /* Zenoti SmartBot chat: sit above the Call / Book now bar instead of covering it */
+  .smartbot-widget .smartbot-pane { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+  .smartbot-widget .smartbot-icon { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; right: 16px !important; }
 }
 
 /* ---------- heroes ---------- */
