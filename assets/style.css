@@ -65,7 +65,7 @@ em, .it { font-style: italic; }
 .announce a { color: #fff; text-underline-offset: 4px; }
 .announce .short { display: none; }
 @media (max-width: 700px) { .announce .long { display: none; } .announce .short { display: inline; } }
-.staging { position: fixed; right: 8px; top: 8px; z-index: 90; background: #b00020; color: #fff; font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 7px 10px; pointer-events: none; opacity: .92; }
+.staging { position: fixed; left: 50%; transform: translateX(-50%); top: 0; z-index: 90; background: #b00020; color: #fff; font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 7px 10px; pointer-events: none; opacity: .92; }
 .site-head { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--hairline); backdrop-filter: blur(8px); }
 .head-in { display: flex; align-items: center; gap: 28px; height: var(--header-h); }
 .logo { flex: none; display: block; }
