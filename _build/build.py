@@ -7,7 +7,7 @@ Page text lives in _build/content/ (one file per service page, plus holiday, pol
 Site-wide facts (phone, hours, booking links, pixels) are the constants below.
 Photos: originals in _src/images/, web copies are generated into images/ (see _build/images.py).
 """
-import argparse, datetime, hashlib, html, importlib.util, json, pathlib, re, shutil, sys
+import argparse, datetime, hashlib, html, importlib.util, json, os, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "_build"))
@@ -432,19 +432,36 @@ def price_html(p, note=None):
     small = f"<small>{esc(label)}</small>" if label else ""
     return f'<div class="price">{small}{esc(amt)}</div>'
 
+MENU_STYLE = os.environ.get("MENU_STYLE", "cards")  # how service menus look: "cards", "zigzag" or "list"
+
 def item_html(it, page_url):
     alt = it["name"] + " at Omega Beauty & Wellness in Cincinnati"
-    img = f'<div class="thumb">{pic(it["img"], alt, "(max-width: 760px) 96px, 168px")}</div>' if it.get("img") else ""
-    dur = f'<span class="dur">{esc(it["dur"])}</span>' if it.get("dur") else '<span class="dur"></span>'
+    sizes = "(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" if MENU_STYLE == "cards" else "(max-width: 860px) 100vw, 50vw"
+    img = f'<div class="svc-img">{pic(it["img"], alt, sizes)}</div>' if (it.get("img") and MENU_STYLE != "list") else ""
+    dur = f'<span class="dur">{esc(it["dur"])}</span>' if it.get("dur") else ""
     if it.get("note") and "call" in it["note"].lower():
         action = f'<a class="btn sm ghost" href="{TEL}">Call to book</a>'
     else:
         action = f'<a class="btn sm" {x(it.get("book") or BOOK)}>Book now</a>'
-    return f'''<article class="item{"" if img else " noimg"}">
+    return f'''<article class="svc{"" if img else " noimg"}">
       {img}
-      <div><h3>{esc(it["name"])}</h3>{dur}<div class="desc">{paras(it["desc"])}</div></div>
-      <div class="side">{price_html(it["price"])}{action}</div>
+      <div class="svc-body">
+        <div class="svc-top"><h3>{esc(it["name"])}</h3>{price_html(it["price"])}</div>
+        {dur}<div class="desc">{paras(it["desc"])}</div>
+        <div class="svc-foot">{action}</div>
+      </div>
     </article>'''
+
+def menu_html(items):
+    body = "".join(item_html(it, "") for it in items)
+    strip = ""
+    if MENU_STYLE == "list":
+        imgs = [it for it in items if it.get("img")][:4]
+        if imgs:
+            strip = '<div class="svc-strip">' + "".join(
+                f'<figure>{pic(it["img"], it["name"] + " at Omega Beauty & Wellness in Cincinnati", "(max-width: 700px) 50vw, 25vw", cls="crop45")}<figcaption>{esc(it["name"])}</figcaption></figure>'
+                for it in imgs) + "</div>"
+    return f'{strip}<div class="svc-grid {MENU_STYLE}">{body}</div>'
 
 def know_block(sec):
     t = sec["type"]
@@ -491,11 +508,11 @@ def service_page(mod, group_label):
     for k, s in enumerate(menus):
         title = s["title"] if s["title"] != "Services" else "The menu"
         sintro = f'<p class="copy">{esc(" ".join(x for x in s["intro"] if isinstance(x, str)))}</p>' if s["intro"] else ""
-        items = "".join(item_html(it, path) for it in s["items"])
+        items = menu_html(s["items"])
         body += f'''<section class="menu-sec"{' id="menu"' if k == 0 else ""}>
   <div class="wrap">
     <div class="head"><div><div class="eyebrow">{esc(P["hero"]["title"])}</div><h2>{esc(title)}</h2></div>{sintro}</div>
-    <div class="menu">{items}</div>
+    {items}
   </div>
 </section>'''
     if infos:

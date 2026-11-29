@@ -19,14 +19,14 @@ PAGE = {'hero': {'title': 'Hair Restoration', 'sub': 'Stimulate growth, nourish 
                                    'Spa with the advanced nourishment of exosome serum infusion. This services '
                                    'includes a full Japanese Head Spa treatment plus serum infusion.'],
                           'img': 'nanostamp'},
-                         {'name': 'Hair Restoration Express',
+                         {'img': 'head-spa-halo-rinse', 'name': 'Hair Restoration Express',
                           'price': '$165',
                           'desc': ['To encourage natural hair regrowth, revitalize the scalp, and strengthen '
                                    'follicles, this treatment combines the restorative rituals of the Japanese Head '
                                    'Spa with the advanced nourishment of exosome serum infusion. This is an express '
                                    'treatment that includes a scalp cleanse, exfoliation, and serum infusion. No '
                                    'massage or halo waterfall.']},
-                         {'name': 'Serum Infusion',
+                         {'img': 'head-spa-scalp-treatment', 'name': 'Serum Infusion',
                           'price': '$115',
                           'desc': ['For current clients in our Hair Restoration Treatment program. This is an '
                                    'express follow up appointment for serum infusion'],
