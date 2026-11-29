@@ -123,6 +123,12 @@ em, .it { font-style: italic; }
 .hero .eyebrow { color: rgba(255,255,255,.85); }
 .hero p.lede { color: rgba(255,255,255,.92); max-width: 40ch; margin-top: 20px; }
 
+.hero.inner { min-height: min(74vh, 640px); }
+.hero.inner h1 { max-width: 16ch; }
+.hero.bright::after { background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 45%, rgba(0,0,0,.15) 80%), linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.45) 100%); }
+.hero .crumbs, .hero .crumbs a { color: rgba(255,255,255,.8); }
+.intro-sec .copy { max-width: 760px; font-size: 18px; }
+.intro-sec + section { border-top: 1px solid var(--hairline); }
 .page-hero { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 560px; border-bottom: 1px solid var(--hairline); }
 .page-hero .txt { padding: clamp(48px, 8vw, 110px) var(--pad); display: flex; flex-direction: column; justify-content: center; max-width: 680px; margin-left: auto; width: 100%; }
 .page-hero h1 { font-style: italic; }

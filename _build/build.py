@@ -117,7 +117,7 @@ def esc(s):
 def x(url):
     return f'href="{esc(url)}" target="_blank" rel="noopener"'
 
-def pic(name, alt="", sizes="100vw", cls="", eager=False):
+def pic(name, alt="", sizes="100vw", cls="", eager=False, focus=None):
     """Responsive <img> for a photo in _src/images (by file name without extension)."""
     if name not in SIZES:
         raise SystemExit(f"Missing image: _src/images/{name}.jpg (used with alt '{alt}')")
@@ -129,8 +129,9 @@ def pic(name, alt="", sizes="100vw", cls="", eager=False):
     mid = [w for w in s["widths"] if w <= 960][-1]
     load_attr = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
+    st = f' style="object-position:{focus}"' if focus else ""
     return (f'<img src="/images/{name}-{mid}.webp" srcset="{srcset}" sizes="{sizes}" width="{W}" height="{H}" '
-            f'alt="{esc(alt)}" {load_attr}{c}>')
+            f'alt="{esc(alt)}" {load_attr}{c}{st}>')
 
 def paras(lst):
     return "".join(f"<p>{esc(p)}</p>" for p in lst)
@@ -215,7 +216,45 @@ def pixels():
                 f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA4}');</script>\n")
     return out
 
+# Photo behind the title area of each page (like Facilities): path -> (photo, focus point "x% y%" for cropping)
+HEROES = {
+    "/experiences": ("head-spa-water-halo-closeup", "60% 45%"), "/enhancements": ("lash-extension-application", "50% 40%"),
+    "/japaneseheadspa": ("head-spa-water-halo", "50% 35%"), "/facials": ("esthetician-facial-treatment", "50% 40%"),
+    "/massage": ("hot-stone-massage", "50% 50%"), "/asmr": ("asmr-scratch-therapy-claws", "50% 50%"),
+    "/foot-spa": ("omega-foot-spa", "50% 60%"), "/blowout-bar": ("otr-blowout-bar-wide", "50% 50%", "bright"),
+    "/daypackages": ("head-spa-scalp-treatment", "50% 50%"), "/add-ons": ("head-and-neck-massage", "50% 50%"),
+    "/browandlash": ("lash-lift-application", "50% 40%"), "/permanentmakeup": ("otr-facial-room-wide", "50% 50%"),
+    "/microneedling": ("facial-skin-treatment-hands", "50% 88%"), "/hairrestoration": ("head-spa-halo-rinse", "50% 45%"),
+    "/scalpcare": ("head-spa-scalp-wash", "50% 50%"), "/spraytan": ("west-lobby", "50% 50%", "bright"),
+    "/waxing": ("otr-facial-room-purple", "50% 50%"), "/omegateam": ("otr-garden-shelf-wide", "50% 50%", "bright"),
+    "/careers": ("otr-hallway-curtains", "50% 50%", "bright"), "/contact": ("west-reception-retail", "50% 50%", "bright"),
+    "/policies": ("otr-candle-wall", "50% 55%"), "/blog": ("otr-product-bottles", "50% 50%", "bright"),
+}
+def photo_hero(path, body):
+    """Turn a page's plain/split title block into a full-width photo hero (text over the photo)."""
+    key = path if path in HEROES else ("/blog" if path.startswith("/blog") else None)
+    m = re.match(r'\s*<section class="page-hero[^>]*>(.*?)</section>', body, re.S)
+    if not key or not m:
+        return body
+    inner = m.group(1)
+    get = lambda rx: (re.search(rx, inner, re.S) or [""])[0]
+    crumbs, eyebrow, h1 = get(r'<div class="crumbs">.*?</div>'), get(r'<div class="eyebrow">.*?</div>'), get(r'<h1>.*?</h1>')
+    lede, btns, chips = get(r'<p class="lede">.*?</p>'), get(r'<div class="btns">.*?</div>'), get(r'<ul class="chips.*?</ul>')
+    copy = re.search(r'<div class="copy">(.*?)</div>', inner, re.S)
+    img, focus, *opt = HEROES[key]
+    title = re.sub(r"<[^>]+>", "", h1)
+    out = f'''<section class="hero inner on-dark{" bright" if opt else ""}" style="padding:0">
+  {pic(img, html.unescape(title) + " at Omega Beauty & Wellness in Cincinnati", "100vw", eager=True, focus=focus)}
+  <div class="wrap">{crumbs}{eyebrow}{h1}{lede}{btns}</div>
+</section>'''
+    if copy and copy.group(1).strip():
+        out += f'\n<section class="intro-sec"><div class="wrap"><div class="copy">{copy.group(1)}</div></div></section>'
+    if chips:
+        out += f'\n<section class="intro-sec"><div class="wrap">{chips.replace("chips center", "chips")}</div></section>'
+    return out + body[m.end():]
+
 def page(path, title, desc, body, ld=None, img="omega-hero", noindex=False, og_type="website", extra_head=""):
+    body = photo_hero(path, body)
     canon = url_of(path)
     graph = [d for d in (ld or [])]
     lds = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>\n' if graph else ""
@@ -236,7 +275,7 @@ def page(path, title, desc, body, ld=None, img="omega-hero", noindex=False, og_t
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{DOMAIN}/images/{img}.jpg">
+<meta property="og:image" content="{DOMAIN}/images/{HEROES[path][0] if path in HEROES else img}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
@@ -277,7 +316,7 @@ def page(path, title, desc, body, ld=None, img="omega-hero", noindex=False, og_t
     GENERATED.append(str(f.relative_to(OUT)))
     seen, imgs = set(), []
     for n, a in IMG_LOG:
-        if n not in seen:
+        if n not in seen and f"/images/{n}-" in doc:
             seen.add(n); imgs.append((n, a))
     PAGE_IMAGES[path] = imgs
     IMG_LOG.clear()
@@ -857,6 +896,7 @@ page("/404", "Page not found | Omega Beauty & Wellness", "This page doesn't exis
   <div class="btns"><a class="btn" href="/">Home</a><a class="btn ghost" href="/experiences">Experiences</a><a class="btn ghost" {x(BOOK)}>Book now</a></div></div></section>''',
      noindex=True)
 REDIRECTS = {  # old URL -> new URL (Wix template pages that had no real content)
+    "/blog/index": "/blog",  # so /blog/ works as well as /blog
     "/terms-conditions": "/policies",
     "/privacy-policy": "/policies",
     "/shipping-policy": "/policies",
