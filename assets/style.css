@@ -65,8 +65,8 @@ em, .it { font-style: italic; }
 .announce a { color: #fff; text-underline-offset: 4px; }
 .announce .short { display: none; }
 @media (max-width: 700px) { .announce .long { display: none; } .announce .short { display: inline; } }
-.staging { position: fixed; left: 50%; transform: translateX(-50%); top: 0; z-index: 90; background: #b00020; color: #fff; font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 7px 10px; pointer-events: none; opacity: .92; }
-.site-head { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--hairline); backdrop-filter: blur(8px); }
+.staging { position: fixed; left: 50%; transform: translateX(-50%); top: 0; z-index: 90; background: #b00020; color: #fff; font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 7px 10px; pointer-events: none; opacity: .92; white-space: nowrap; }
+.site-head { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--hairline); }
 .head-in { display: flex; align-items: center; gap: 28px; height: var(--header-h); }
 .logo { flex: none; display: block; }
 .logo img { width: 150px; height: auto; }
@@ -91,7 +91,7 @@ em, .it { font-style: italic; }
   .menu-btn { display: block; }
   .head-cta .link { display: none; }
   .head-in { justify-content: space-between; }
-  .nav.open { display: block; position: fixed; inset: var(--header-h) 0 0 0; background: #fff; overflow-y: auto; padding: 12px var(--pad) 120px; margin: 0; }
+  .nav.open { display: block; position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; background: #fff; overflow-y: auto; padding: 12px var(--pad) 120px; margin: 0; }
   .nav.open > li { border-bottom: 1px solid var(--hairline); }
   .nav.open > li > a, .nav.open > li > button { height: auto; padding: 20px 0; width: 100%; justify-content: space-between; font-size: 13px; }
   .nav.open .drop { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 14px; display: none; min-width: 0; }

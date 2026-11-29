@@ -5,6 +5,7 @@
   if (nav && btn) {
     btn.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
+      if (open) nav.style.top = Math.max(0, document.querySelector('.site-head').getBoundingClientRect().bottom) + 'px';
       btn.setAttribute('aria-expanded', open);
       btn.querySelector('span').textContent = open ? 'Close' : 'Menu';
       document.body.classList.toggle('menu-open', open);
