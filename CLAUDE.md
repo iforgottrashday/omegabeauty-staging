@@ -21,6 +21,13 @@ Static site on GitHub Pages, replacing Wix. Owner: Michele Silvers (signs "Miche
 - Photos: originals in `_src/images/` (descriptive file names). Build makes `images/<name>-480/960/1600.webp` + `<name>.jpg`. Use `pic("name", "alt")` in build.py or `"img": "name"` in content files.
 - `_build/import_wix.py` — one-time importer used to pull content off Wix (Nov 2026). Not needed again.
 
+## Image SEO (always — Michele asked for this on every image)
+- Every photo needs a specific, descriptive alt text in `_build/alts.py` (what's in it + where: Omega OTR / Omega West, Cincinnati; under ~125 chars, no keyword stuffing). `pic()` uses it automatically; add an entry whenever you add a photo to `_src/images/`.
+- Give photos descriptive file names (`otr-quiet-room-lanterns.jpg`, not `IMG_1234.jpg`); the name becomes the image URL.
+- Service thumbnails/heroes and cards get "<name> at Omega Beauty & Wellness in Cincinnati" automatically when no entry exists.
+- Every image used on a page is listed in `sitemap.xml` (Google image sitemap) automatically; `width`/`height` and lazy-loading are set by `pic()`.
+- Facility photos are by Sophie Seay Photography (credited on /facilities).
+
 ## Brand
 Neutrals, white and black only (ink #1a1a1a, linen #f4f1ec, oat #ece7e0, hairline #e4dfd8, muted #6b645b). Lora serif (italic for headlines), Inter for small spaced uppercase labels and buttons. Square edges. Voice: playful, witty, kind. Logo = Omega Ω mark + OMEGA wordmark (`assets/omega-logo*.webp`).
 

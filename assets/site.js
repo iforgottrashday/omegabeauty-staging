@@ -26,18 +26,19 @@
   });
 
   // Gallery lightbox
-  const gal = document.querySelectorAll('.gallery button');
+  const gal = document.querySelectorAll('.gallery button, .bento button');
   if (gal.length) {
     const box = document.createElement('div');
     box.className = 'lightbox';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', 'Photo viewer');
-    box.innerHTML = '<img alt=""><button class="x" aria-label="Close">×</button><button class="prev" aria-label="Previous photo">‹</button><button class="next" aria-label="Next photo">›</button>';
+    box.innerHTML = '<img alt=""><figcaption></figcaption><button class="x" aria-label="Close">×</button><button class="prev" aria-label="Previous photo">‹</button><button class="next" aria-label="Next photo">›</button>';
     document.body.appendChild(box);
     const img = box.querySelector('img');
     let i = 0, last = null;
-    const show = n => { i = (n + gal.length) % gal.length; const b = gal[i]; img.src = b.dataset.full; img.alt = b.querySelector('img').alt; };
+    const cap = box.querySelector('figcaption');
+    const show = n => { i = (n + gal.length) % gal.length; const b = gal[i]; img.src = b.dataset.full; img.alt = b.querySelector('img').alt; cap.textContent = img.alt; };
     const close = () => { box.classList.remove('open'); if (last) last.focus(); };
     gal.forEach((b, n) => b.addEventListener('click', () => { last = b; show(n); box.classList.add('open'); box.querySelector('.x').focus(); }));
     box.querySelector('.x').onclick = close;

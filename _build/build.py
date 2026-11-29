@@ -12,6 +12,7 @@ import argparse, datetime, hashlib, html, importlib.util, json, pathlib, re, shu
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "_build"))
 import images as imgpipe  # noqa: E402
+from alts import ALT  # noqa: E402  (alt text for photos, for SEO)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--target", choices=["staging", "live"], default="staging")
@@ -106,6 +107,8 @@ if OUT != ROOT:  # copy static files into the live checkout
 SIZES = imgpipe.process(OUT)
 ASSET_V = hashlib.md5((ROOT / "assets/style.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 GENERATED = []
+IMG_LOG = []        # photos used on the page being built (for the image sitemap)
+PAGE_IMAGES = {}    # path -> [(name, alt)]
 TODAY = datetime.date.today().isoformat()
 
 def esc(s):
@@ -118,6 +121,8 @@ def pic(name, alt="", sizes="100vw", cls="", eager=False):
     """Responsive <img> for a photo in _src/images (by file name without extension)."""
     if name not in SIZES:
         raise SystemExit(f"Missing image: _src/images/{name}.jpg (used with alt '{alt}')")
+    alt = ALT.get(name) or alt
+    IMG_LOG.append((name, alt))
     s = SIZES[name]
     W, H = s["w"], s["h"]
     srcset = ", ".join(f"/images/{name}-{w}.webp {min(w, W)}w" for w in s["widths"])
@@ -270,6 +275,12 @@ def page(path, title, desc, body, ld=None, img="omega-hero", noindex=False, og_t
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(doc)
     GENERATED.append(str(f.relative_to(OUT)))
+    seen, imgs = set(), []
+    for n, a in IMG_LOG:
+        if n not in seen:
+            seen.add(n); imgs.append((n, a))
+    PAGE_IMAGES[path] = imgs
+    IMG_LOG.clear()
 
 def footer():
     locs = "".join(f'''<div><h4>{esc(l["name"])}</h4><address>{esc(l["street"])}<br>Cincinnati, OH {l["zip"]}</address>
@@ -326,7 +337,7 @@ def cta_band(title="Your quiet hour is waiting.", text="Book online in a minute,
 
 def card(path, title, img, blurb, meta="", sizes="(max-width: 520px) 50vw, (max-width: 1000px) 50vw, 25vw"):
     m = f'<span class="meta">{esc(meta)}</span>' if meta else '<span class="meta">Explore</span>'
-    return f'''<a class="card" href="{path}"><div class="img">{pic(img, title, sizes)}</div>{m}<h3>{esc(title)}</h3><p>{esc(blurb)}</p></a>'''
+    return f'''<a class="card" href="{path}"><div class="img">{pic(img, f"{title} at Omega Beauty & Wellness, Cincinnati", sizes)}</div>{m}<h3>{esc(title)}</h3><p>{esc(blurb)}</p></a>'''
 
 def related(path):
     group = EXPERIENCES if any(p == path for p, *_ in EXPERIENCES) else ENHANCEMENTS
@@ -383,7 +394,8 @@ def price_html(p, note=None):
     return f'<div class="price">{small}{esc(amt)}</div>'
 
 def item_html(it, page_url):
-    img = f'<div class="thumb">{pic(it["img"], it["name"], "(max-width: 760px) 96px, 168px")}</div>' if it.get("img") else ""
+    alt = it["name"] + " at Omega Beauty & Wellness in Cincinnati"
+    img = f'<div class="thumb">{pic(it["img"], alt, "(max-width: 760px) 96px, 168px")}</div>' if it.get("img") else ""
     dur = f'<span class="dur">{esc(it["dur"])}</span>' if it.get("dur") else '<span class="dur"></span>'
     if it.get("note") and "call" in it["note"].lower():
         action = f'<a class="btn sm ghost" href="{TEL}">Call to book</a>'
@@ -435,7 +447,7 @@ def service_page(mod, group_label):
     {intro}
     <div class="btns"><a class="btn" {x(BOOK)}>Book now</a><a class="btn ghost" href="{first}">{"See the menu" if menus else "Learn more"}</a></div>
   </div>
-  <div class="ph-img">{pic(hero_img, P["hero"]["title"], "(max-width: 900px) 100vw, 50vw", eager=True)}</div>
+  <div class="ph-img">{pic(hero_img, P["hero"]["title"] + " at Omega Beauty & Wellness in Cincinnati", "(max-width: 900px) 100vw, 50vw", eager=True)}</div>
 </section>'''
     for k, s in enumerate(menus):
         title = s["title"] if s["title"] != "Services" else "The menu"
@@ -548,16 +560,19 @@ page("/enhancements", "Enhancements | Omega Beauty & Wellness",
      ld=[crumbs_ld([("/", "Home"), ("/enhancements", "Enhancements")])], img="lashlift-tint")
 
 # ------------------------------------------------------------------ home
-GALLERY = ["gallery-4", "japanese-head-spa", "gallery-5", "gallery-6", "omega-lobby", "gallery-8", "mom-s-day-out", "gallery-9", "gallery-10",
+GALLERY = ["gallery-4", "japanese-head-spa", "gallery-5", "gallery-6", "red-jelly-mask-facial", "gallery-8", "mom-s-day-out", "gallery-9", "gallery-10",
            "gallery-11", "gallery-12", "gallery-13", "gallery-14", "gallery-15", "gallery-16", "gallery-17", "gallery-18", "gallery-19",
            "historic-architecture", "gallery-21", "day-spa-room", "gallery-23", "gallery-24", "gallery-25", "sounds-of-water"]
-def gallery_html(names, alt="Inside Omega Beauty & Wellness"):
+def gallery_html(names, alt="Inside Omega Beauty & Wellness", bento=False):
+    """Photo grid; tap a photo to see it full size. bento=True: first photo large, the rest uniform squares (use 1 + 4n photos)."""
     out = ""
-    for n in names:
+    for k, n in enumerate(names):
         s = SIZES[n]
         full = f"/images/{n}-{s['widths'][-1]}.webp"
-        out += f'<button type="button" data-full="{full}" aria-label="View photo larger">{pic(n, alt, "(max-width: 560px) 50vw, 25vw")}</button>'
-    return f'<div class="gallery">{out}</div>'
+        a = ALT.get(n) or alt
+        sizes = "(max-width: 700px) 100vw, 50vw" if (bento and k == 0) else "(max-width: 700px) 50vw, 25vw"
+        out += f'<button type="button" data-full="{full}" aria-label="View larger: {esc(a)}">{pic(n, a, sizes)}</button>'
+    return f'<div class="{"bento" if bento else "gallery"}">{out}</div>'
 
 pillars = "".join(card(p, t, i, b, m, "(max-width: 1000px) 50vw, 33vw") for p, t, i, b, m in [
     ("/experiences", "Luxury day spa", "japanese-head-spa", "Home of Cincinnati's original Japanese Head Spa and more experiences that will take your breath away.", "Experiences"),
@@ -622,10 +637,10 @@ def amen(title, text, imgs):
     return f'''<div class="split top" style="margin-bottom:clamp(56px,7vw,96px)">
       <div><h3 style="font-size:clamp(26px,3vw,36px);font-style:italic">{esc(title)}</h3><div class="copy" style="margin-top:18px">{paras(text)}</div></div>
       <div style="display:grid;grid-template-columns:repeat({max(1, len(imgs))},1fr);gap:12px">{ims}</div></div>'''
-OTR_GALLERY = ["otr-garden-shelf-wide", "otr-lounge", "otr-hallway-curtains", "otr-blowout-bar-wide", "otr-candle-wall", "otr-quiet-room-wide",
-               "otr-quiet-room-entrance", "otr-waterfall-garden", "otr-water-wall", "otr-red-light-room", "otr-retail-shelves", "otr-front-door"]
-WEST_GALLERY = ["west-lobby", "west-lobby-2", "west-reception-retail", "west-window-statue", "west-retail-wide", "west-water-wall",
-                "west-room-door", "west-blowout-station", "west-head-spa-halo"]
+OTR_GALLERY = ["otr-lounge", "otr-garden-shelf-wide", "otr-hallway-curtains", "otr-candle-wall", "otr-quiet-room-entrance",
+               "otr-water-wall", "otr-red-light-room", "otr-waterfall-garden", "otr-front-door"]
+WEST_GALLERY = ["west-lobby", "west-lobby-2", "west-reception-retail", "west-window-statue", "west-retail-wide",
+                "west-water-wall", "west-room-door", "west-blowout-station", "west-head-spa-halo"]
 def row3(items):
     return '<div class="cards three">' + "".join(f'<figure style="margin:0">{pic(n, a, "(max-width: 520px) 100vw, 33vw", cls="crop45")}</figure>' for n, a in items) + "</div>"
 fac_body = f'''<section class="hero on-dark" style="padding:0">
@@ -644,7 +659,7 @@ fac_body = f'''<section class="hero on-dark" style="padding:0">
       <div class="btns"><a class="btn ghost" {x(LOCATIONS[0]["map"])}>Get directions</a></div></div>
   </div>
   <div class="wrap" style="margin-top:56px">{row3([("otr-facial-room-2", "Facial room at Omega OTR"), ("otr-quiet-room-lanterns", "The quiet room at Omega OTR"), ("otr-blowout-bar", "Blowout bar at Omega OTR")])}</div>
-  <div class="wrap" style="margin-top:56px"><div class="eyebrow">Inside Omega OTR</div>{gallery_html(OTR_GALLERY, "Inside Omega OTR")}</div>
+  <div class="wrap" style="margin-top:56px"><div class="eyebrow" style="margin-bottom:24px">Inside Omega OTR</div>{gallery_html(OTR_GALLERY, "Inside Omega OTR", bento=True)}</div>
 </section>
 <section class="bg-linen" id="west">
   <div class="wrap split">
@@ -656,7 +671,7 @@ fac_body = f'''<section class="hero on-dark" style="padding:0">
     <div class="media">{pic("west-lobby-chairs", "Lobby at Omega West", "(max-width: 860px) 100vw, 50vw")}</div>
   </div>
   <div class="wrap" style="margin-top:56px">{row3([("west-front-desk", "Front desk at Omega West"), ("west-hallway", "Hallway at Omega West"), ("west-head-spa-room", "Head spa room at Omega West")])}</div>
-  <div class="wrap" style="margin-top:56px"><div class="eyebrow">Inside Omega West</div>{gallery_html(WEST_GALLERY, "Inside Omega West")}</div>
+  <div class="wrap" style="margin-top:56px"><div class="eyebrow" style="margin-bottom:24px">Inside Omega West</div>{gallery_html(WEST_GALLERY, "Inside Omega West", bento=True)}</div>
 </section>
 <section>
   <div class="wrap">
@@ -751,9 +766,9 @@ page("/contact", "Contact | Omega Beauty & Wellness",
   <div><div class="eyebrow">Job hunting?</div><h2 style="font-style:italic">We're always looking for local talent</h2>
     <p class="copy" style="margin-top:20px">Omega regularly posts vacant positions on our careers page. Check it out to submit your application.</p>
     <div class="btns"><a class="btn ghost" href="/careers">Check it out</a></div></div>
-  <div class="media">{pic("omega-lobby", "Omega Beauty & Wellness lobby", "(max-width: 860px) 100vw, 50vw")}</div>
+  <div class="media">{pic("west-reception", "Reception at Omega West", "(max-width: 860px) 100vw, 50vw")}</div>
 </div></section>''',
-     ld=[crumbs_ld([("/", "Home"), ("/contact", "Contact")])] + [spa_ld(l) for l in LOCATIONS], img="omega-lobby")
+     ld=[crumbs_ld([("/", "Home"), ("/contact", "Contact")])] + [spa_ld(l) for l in LOCATIONS], img="west-reception")
 
 # ------------------------------------------------------------------ policies
 def slugify(s):
@@ -859,8 +874,11 @@ def to_path(f):
 paths = sorted({to_path(f) for f in GENERATED if f.endswith(".html") and f != "404.html"} - set(REDIRECTS),
                key=lambda p: (p != "/", p.count("/"), p))
 post_dates = {f"/post/{p['slug']}": p["updated"] or p["date"] for p in POSTS}
-(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{url_of(p)}</loc>{f'<lastmod>{post_dates[p]}</lastmod>' if p in post_dates else ''}</url>\n" for p in paths) + "</urlset>\n")
+def sm_images(p):  # image sitemap entries help photos show up in Google Images
+    return "".join(f"<image:image><image:loc>{CANON}/images/{n}.jpg</image:loc></image:image>" for n, _ in PAGE_IMAGES.get(p, [])[:30])
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(
+    f"  <url><loc>{url_of(p)}</loc>{f'<lastmod>{post_dates[p]}</lastmod>' if p in post_dates else ''}{sm_images(p)}</url>\n" for p in paths) + "</urlset>\n")
 if LIVE:
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {LIVE_DOMAIN}/sitemap.xml\n")
     (OUT / "CNAME").write_text("www.omegabeautycincy.com\n")
