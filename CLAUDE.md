@@ -34,6 +34,7 @@ Neutrals, white and black only (ink #1a1a1a, linen #f4f1ec, oat #ece7e0, hairlin
 ## Key links
 - Book: https://booking.omegabeautycincy.com (Zenoti; DNS CNAME `booking` → Zenoti)
 - Gift cards: Zenoti webstore link in `GIFT`.
+- Website chat: Zenoti HyperConnect SmartBot ("Roxanne"). IDs in `SMARTBOT_ORG`/`SMARTBOT_CENTER` in build.py (from HyperConnect > Settings > SmartBot > Webbot Settings > Script); look/colors are set in Zenoti, not here. Loads on staging and live; mobile offset in style.css.
 - Phone 513-402-2216 · clients@omegabeautycincy.com
 - DNS is in **Cloudflare** (registrar GoDaddy). See GO-LIVE.md before touching any record.
 
