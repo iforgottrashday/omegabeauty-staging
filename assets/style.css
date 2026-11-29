@@ -105,6 +105,9 @@ em, .it { font-style: italic; }
   .head-cta .btn { display: none; }
 }
 
+/* ---------- Zenoti SmartBot chat: square edges to match the site (colors/logos are set in Zenoti) ---------- */
+.smartbot-widget .smartbot-pane, .smartbot-widget .smartbot-pane-expanded, .smartbot-widget .smartbot-pane-cte { border-radius: 0 !important; }
+
 /* ---------- mobile sticky book bar ---------- */
 .mbar { display: none; }
 @media (max-width: 760px) {
