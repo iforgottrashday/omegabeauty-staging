@@ -210,7 +210,7 @@ def pixels():
                 f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA4}');</script>\n")
     return out
 
-def page(path, title, desc, body, ld=None, img="omega-hero", noindex=False, og_type="website"):
+def page(path, title, desc, body, ld=None, img="omega-hero", noindex=False, og_type="website", extra_head=""):
     canon = url_of(path)
     graph = [d for d in (ld or [])]
     lds = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>\n' if graph else ""
@@ -241,7 +241,7 @@ def page(path, title, desc, body, ld=None, img="omega-hero", noindex=False, og_t
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
-{lds}{pixels()}</head>
+{extra_head}{lds}{pixels()}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {announce}
@@ -754,49 +754,18 @@ page("/policies", "Policies | Omega Beauty & Wellness",
      ld=[crumbs_ld([("/", "Home"), ("/policies", "Policies")])])
 
 # ------------------------------------------------------------------ holiday
-hol_items = ""
-for s in HOL.SERVICES:
-    tag = f'<span class="meta" style="font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)">{esc(s.get("tag", ""))}</span>' if s.get("tag") else ""
-    imgname = s["img"] if s["img"] in SIZES else None
-    img = f'<div class="thumb">{pic(imgname, s["name"], "(max-width: 760px) 96px, 168px")}</div>' if imgname else ""
-    hol_items += f'''<article class="item{"" if img else " noimg"}">{img}
-      <div>{tag}<h3>{esc(s["name"])}</h3><span class="dur">{esc(s["dur"])}</span><div class="desc"><p>{esc(s["desc"])}</p></div></div>
-      <div class="side"><div class="price"><span class="was">{esc(s["was"])}</span>{esc(s["price"])}<br><span class="save">{esc(s["save"])} with code</span></div>
-        <a class="btn sm" {x(BOOK)}>Book now</a></div></article>'''
-facts = "".join(f'<div><dt>{esc(a)}</dt><dd style="font:italic 400 26px/1.2 var(--serif);color:var(--ink)">{esc(b)}</dd></div>' for a, b in HOL.INTRO["facts"])
-tiers = "".join(f"<div><b>{esc(b.replace('Get ', '').replace(' for you', ''))}</b><span>{esc(a)}</span></div>" for a, b in HOL.GIFT["tiers"])
-hol_hero_img = HOL.HERO["img"] if HOL.HERO["img"] in SIZES else "omega-hero"
+# The Holiday Collection keeps its own festive design (gold foil, falling sparkles) from the original landing page.
+# Body: _build/content/holiday.html · styles: assets/holiday.css (scoped under .hx) · switches: _build/content/holiday.py
+HOL_V = hashlib.md5((ROOT / "assets/holiday.css").read_bytes()).hexdigest()[:8]
 page("/holiday", "The Holiday Collection | Omega Beauty & Wellness",
      "Omega Beauty's limited-edition holiday menu: Winter Solstice Head Spa, Merry & Bright facials, Silent Night ASMR and more. Plus a 10% bonus on gift cards through Christmas Day.",
-     f'''<section class="hero on-dark" style="padding:0">
-  {pic(hol_hero_img, "The Holiday Collection at Omega Beauty", "100vw", eager=True)}
-  <div class="wrap"><div class="eyebrow">{esc(HOL.HERO["eyebrow"])}</div><h1>{esc(HOL.HERO["title"])}</h1>
-    <p class="lede">{esc(HOL.HERO["sub"])}</p>
-    <div class="promo"><span style="font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase">Holiday promo code</span><code>{HOL.CODE}</code><button class="btn sm" type="button" data-copy="{HOL.CODE}">Copy code</button></div>
-    <div class="btns"><a class="btn" {x(BOOK)}>Book a holiday service</a><a class="btn ghost" href="#gift-cards">Gift cards + 10% bonus</a></div></div>
-</section>
-<section><div class="wrap split">
-  <div><div class="eyebrow">{esc(HOL.INTRO["eyebrow"])}</div><h2 style="font-style:italic">{esc(HOL.INTRO["title"])}</h2></div>
-  <div><p class="copy">{esc(HOL.INTRO["text"])}</p><dl class="terms" style="margin-top:28px">{facts}</dl></div>
-</div></section>
-<section class="menu-sec" id="menu"><div class="wrap">
-  <div class="head"><div><div class="eyebrow">Limited edition</div><h2>Holiday services</h2></div>
-    <p class="copy">Save up to $40 with code <b>{HOL.CODE}</b>. {esc(HOL.PROMO_NOTE)}</p></div>
-  <div class="menu">{hol_items}</div></div></section>
-<section class="bg-ink on-dark" id="gift-cards"><div class="wrap center narrow">
-  <div class="eyebrow">{esc(HOL.GIFT["eyebrow"])}</div><h2 style="font-style:italic">{esc(HOL.GIFT["title"])}</h2>
-  <p class="copy" style="margin-top:20px">{HOL.GIFT["text"]}</p>
-  <div class="tiers">{tiers}</div>
-  <p class="copy" style="font-size:15px">{esc(HOL.GIFT["note"])}</p>
-  <div class="btns"><a class="btn" {x(GIFT)}>Buy gift cards</a></div></div></section>
-{locations_section("", "Find your Omega")}
-<section class="cta-band"><div class="wrap center"><div class="eyebrow">{esc(HOL.CLOSER["eyebrow"])}</div><h2>{esc(HOL.CLOSER["title"])}</h2>
-  <p class="copy">{esc(HOL.CLOSER["text"])}</p><div class="btns"><a class="btn" {x(BOOK)}>Book now</a></div>
-  <p class="fine" style="margin-top:48px">{esc(HOL.FINE_PRINT)}</p></div></section>''',
+     (ROOT / "_build/content/holiday.html").read_text(),
      ld=[crumbs_ld([("/", "Home"), ("/holiday", "Holidays")])] + [
-         {"@type": "Service", "name": s["name"], "description": s["desc"], "provider": {"@id": ORG_ID},
-          "offers": {"@type": "Offer", "price": first_price(s["price"]), "priceCurrency": "USD"}} for s in HOL.SERVICES],
-     img=hol_hero_img)
+         {"@type": "Service", "name": sv["name"], "description": sv["desc"], "provider": {"@id": ORG_ID},
+          "offers": {"@type": "Offer", "price": first_price(sv["price"]), "priceCurrency": "USD"}} for sv in HOL.SERVICES],
+     img="holiday-hero",
+     extra_head=('<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">\n'
+                 f'<link rel="stylesheet" href="/assets/holiday.css?v={HOL_V}">\n'))
 
 # ------------------------------------------------------------------ blog
 def nice_date(d):

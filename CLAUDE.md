@@ -14,7 +14,7 @@ Static site on GitHub Pages, replacing Wix. Owner: Michele Silvers (signs "Miche
 
 ## Where things live
 - `_build/content/<page>.py` — text, prices, durations, images for each service page (facials, japaneseheadspa, massage, asmr, foot_spa, blowout_bar, daypackages, browandlash, permanentmakeup, microneedling, hairrestoration, scalpcare, spraytan). Menu item fields: `name, price, dur, desc[], img, book, note`.
-- `_build/content/holiday.py` — Holiday Collection page + announcement bar. Set `SHOW = False` after the season.
+- Holiday Collection (/holiday) keeps its own festive design from the original Wix embed: body in `_build/content/holiday.html`, styles in `assets/holiday.css` (every class is `hx-…`, scoped under `.hx`). `_build/content/holiday.py` holds the announcement bar, the home-page holiday band and `SHOW` (set `SHOW = False` after the season to hide it from the menu and home page).
 - `_build/content/policies.py`, `_build/content/posts/*.py` (blog posts).
 - `_build/build.py` — site facts (phone, hours, locations, booking/gift links, pixels), nav, and the home, experiences, add-ons, waxing, facilities, team, careers, contact, policies, blog pages.
 - `assets/style.css`, `assets/site.js` — the only stylesheet and script (content-hash `?v=` added on build). Logos/icons in `assets/`.
