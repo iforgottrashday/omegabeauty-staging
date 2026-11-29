@@ -45,6 +45,13 @@ TIKTOK_PIXEL = "DAHHKV3C77U6DLE3JK70"
 GA4 = ""  # e.g. "G-XXXXXXX" — Wix Analytics goes away with Wix; add GA4 here if you want visitor stats
 GSC_VERIFY = "48OylPCPrHWo_mzTbVK4skcXrER1P2gzcCNfAjShv1U"
 
+# Website chat: Zenoti HyperConnect SmartBot (HyperConnect > Settings > SmartBot > Webbot Settings > Script).
+# Chats land in HyperConnect, where staff take over when the bot hands off. Loads on staging AND live
+# (so it can be tested), a moment after the page finishes loading so it never slows the page down.
+# Set SMARTBOT_ORG = "" to turn chat off.
+SMARTBOT_ORG = "b393de12-33a3-4007-94ca-7d3306d71beb"
+SMARTBOT_CENTER = "9f5b27e3-d6de-4239-a458-aeb5e0d5ec9a"  # Omega OTR
+
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 LOCATIONS = [
     {"id": "otr", "name": "Omega OTR", "area": "Over-the-Rhine", "street": "212 W 12th Street", "zip": "45202",
@@ -253,6 +260,15 @@ def photo_hero(path, body):
         out += f'\n<section class="intro-sec"><div class="wrap">{chips.replace("chips center", "chips")}</div></section>'
     return out + body[m.end():]
 
+def chat_html():
+    if not SMARTBOT_ORG:
+        return ""
+    return ("<script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');"
+            "s.src='https://smartbotui.simplified.io/widget/smartbot.js';"
+            f"s.onload=function(){{typeof smartbot!=='undefined'&&smartbot.init('{SMARTBOT_ORG}','{SMARTBOT_CENTER}')}};"
+            "document.body.appendChild(s)},1200)})</script>")
+
+
 def page(path, title, desc, body, ld=None, img="omega-hero", noindex=False, og_type="website", extra_head=""):
     body = photo_hero(path, body)
     canon = url_of(path)
@@ -307,6 +323,7 @@ def page(path, title, desc, body, ld=None, img="omega-hero", noindex=False, og_t
 <div class="mbar"><a class="btn ghost" href="{TEL}">Call</a><a class="btn" {x(BOOK)}>Book now</a></div>
 {staging}
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
+{chat_html()}
 </body>
 </html>
 """
