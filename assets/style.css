@@ -270,6 +270,7 @@ ul.plain li { margin: 0 0 8px; }
 .cta-band p { margin: 18px auto 0; max-width: 52ch; }
 
 /* ---------- team, posts, prose ---------- */
+.crop45 { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .person { display: grid; grid-template-columns: 380px 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
 .person img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .person .role { font: 400 11px/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin: 12px 0 24px; }

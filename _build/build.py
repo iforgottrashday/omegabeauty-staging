@@ -677,11 +677,15 @@ page("/omegateam", "Meet the Team | Omega Beauty & Wellness",
   {pic("michele-silvers", "Michele Silvers, owner of Omega Beauty & Wellness", "(max-width: 860px) 100vw, 380px")}
   <div><h2 style="font-style:italic">Michele Silvers</h2><div class="role">Owner &amp; founder</div><div class="copy">{paras(MICHELE)}</div></div>
 </div></section>
-<section class="bg-linen"><div class="wrap split">
-  <div><div class="eyebrow">General manager</div><h2 style="font-style:italic">Quinn Webster</h2>
-    <p class="copy" style="margin-top:20px">Quinn keeps both spas running beautifully, from OTR to the West Side.</p></div>
-  <div class="media">{pic("omega-otr-grand-opening", "The Omega team at the OTR grand opening", "(max-width: 860px) 100vw, 50vw")}</div>
+<section class="bg-linen"><div class="wrap person">
+  {pic("quinn-webster", "Quinn Webster, general manager of Omega Beauty & Wellness", "(max-width: 860px) 100vw, 380px")}
+  <div><h2 style="font-style:italic">Quinn Webster</h2><div class="role">General manager</div>
+    <p class="copy">Quinn keeps both spas running beautifully, from OTR to the West Side.</p></div>
 </div></section>
+<section><div class="wrap"><div class="cards three" style="grid-template-columns:1fr 1fr">
+  <figure style="margin:0">{pic("omega-otr-grand-opening", "The Omega team at the OTR grand opening", "(max-width: 520px) 100vw, 50vw", cls="crop45")}<figcaption class="eyebrow" style="margin-top:14px">OTR grand opening</figcaption></figure>
+  <figure style="margin:0">{pic("group-spa-day", "Groups at Omega", "(max-width: 520px) 100vw, 50vw", cls="crop45")}<figcaption class="eyebrow" style="margin-top:14px">Groups at Omega</figcaption></figure>
+</div></div></section>
 <section class="cta-band"><div class="wrap center"><div class="eyebrow">Join us</div><h2>Love beauty, kindness and a calm workday?</h2>
   <div class="btns"><a class="btn" href="/careers">See open positions</a></div></div></section>''',
      ld=[crumbs_ld([("/", "Home"), ("/omegateam", "Our Team")]),
