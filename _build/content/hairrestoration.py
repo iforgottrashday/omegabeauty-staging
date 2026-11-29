@@ -14,6 +14,7 @@ PAGE = {'hero': {'title': 'Hair Restoration', 'sub': 'Stimulate growth, nourish 
                'intro': [],
                'items': [{'name': 'Hair Restoration',
                           'price': '$215',
+                          'dur': '75 min',
                           'desc': ['To encourage natural hair regrowth, revitalize the scalp, and strengthen '
                                    'follicles, this treatment combines the restorative rituals of the Japanese Head '
                                    'Spa with the advanced nourishment of exosome serum infusion. This services '
@@ -21,6 +22,7 @@ PAGE = {'hero': {'title': 'Hair Restoration', 'sub': 'Stimulate growth, nourish 
                           'img': 'nanostamp'},
                          {'img': 'head-spa-halo-rinse', 'name': 'Hair Restoration Express',
                           'price': '$165',
+                          'dur': '45 min',
                           'desc': ['To encourage natural hair regrowth, revitalize the scalp, and strengthen '
                                    'follicles, this treatment combines the restorative rituals of the Japanese Head '
                                    'Spa with the advanced nourishment of exosome serum infusion. This is an express '
@@ -28,6 +30,7 @@ PAGE = {'hero': {'title': 'Hair Restoration', 'sub': 'Stimulate growth, nourish 
                                    'massage or halo waterfall.']},
                          {'img': 'head-spa-scalp-treatment', 'name': 'Serum Infusion',
                           'price': '$115',
+                          'dur': '30 min',
                           'desc': ['For current clients in our Hair Restoration Treatment program. This is an '
                                    'express follow up appointment for serum infusion'],
                           'book': 'https://booking.omegabeautycincy.com'}]},

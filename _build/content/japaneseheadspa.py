@@ -7,6 +7,7 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
                'intro': [],
                'items': [{'name': 'The Royal Head Spa Ritual',
                           'price': '$250',
+                          'dur': '90 min',
                           'desc': ['Our most comprehensive head spa service. A 90-minute ritual for the scalp and '
                                    'face. Features scalp analysis, purifying scalp cleanse, intentional scalp '
                                    'massage, exfoliation, aromatherapy, halo waterfall rinse, tension-melting gua '
@@ -16,6 +17,7 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'The Ultimate Head Spa Ritual',
                           'price': '$199',
+                          'dur': '90 min',
                           'desc': ['Head spa plus facial. A 90-minute ritual for the scalp and face. Features scalp '
                                    'analysis, purifying scalp cleanse, intentional scalp massage, exfoliation, '
                                    'aromatherapy, halo waterfall rinse and tension-melting and gua sha facial.'],
@@ -23,6 +25,7 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
                           'img': 'headspa4933'},
                          {'name': 'The Signature Head Spa Ritual',
                           'price': '$155',
+                          'dur': '60 min',
                           'desc': ['The traditional Head Spa experience. A 60-minute ritual for the scalp and face. '
                                    'Features scalp analysis, purifying deep cleanse, intentional scalp massage, '
                                    'aromatherapy and halo waterfall rinse.'],
@@ -30,6 +33,7 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': "The Men's Head Spa Ritual",
                           'price': '$155',
+                          'dur': '60 min',
                           'desc': ['A favorite for men with or without hair! A 60-minute ritual for the scalp. '
                                    'Features scalp analysis, purifying deep cleanse, exfoliation, aromatherapy, a '
                                    'beard cleanse with nourishing beard oil, and specialized tools for bald heads '
@@ -38,6 +42,7 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
                           'img': 'mens'},
                          {'name': 'The Junior Head Spa Ritual',
                           'price': '$80',
+                          'dur': '45 min',
                           'desc': ['A dreamy, child‑friendly head spa ritual created to help your little one slow '
                                    'down, melt into comfort, and experience the magic of self‑care. Every moment is '
                                    'gentle, soothing, and thoughtfully designed to feel safe, cozy, and fun — the '

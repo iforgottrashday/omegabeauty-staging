@@ -133,6 +133,7 @@ PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peel
                          'peels work deeper in the skin for a more intense treatment with long-lasting results.'],
                'items': [{'name': 'Red Carpet Chemical Peel',
                           'price': '$100',
+                          'dur': '30 min',
                           'desc': ['This event ready peel delivers instant hydration, exfoliation, and brightening '
                                    'with no downtime, improving fine lines, radiance, texture, and discoloration for '
                                    'a smooth, luminous complexion.'],
@@ -140,6 +141,7 @@ PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peel
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Reparative Chemical Peel',
                           'price': '$250',
+                          'dur': '60 min',
                           'desc': ['The Smart TCA Peel by SkinCeuticals is a powerful superficial peel that deeply '
                                    'exfoliates dull, damaged skin to reveal a smoother, brighter, more even‑toned '
                                    'complexion.'],

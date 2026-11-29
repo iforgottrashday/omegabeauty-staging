@@ -13,6 +13,7 @@ PAGE = {'hero': {'title': 'Spray Tan', 'sub': 'A beautiful glow without the harm
                'intro': [],
                'items': [{'name': 'Omega Signature Spray Tan',
                           'price': '$65',
+                          'dur': '30 min',
                           'desc': ['A fully customized, luxury spray tan designed specifically for your skin. Every '
                                    'appointment begins with a personalized consultation where we’ll discuss your '
                                    'desired color, event timeline (if there is one), skin tone, and undertones to '

@@ -8,6 +8,7 @@ PAGE = {'hero': {'title': 'Day Packages',
                'intro': [],
                'items': [{'name': 'Full Spa Day',
                           'price': '$500',
+                          'dur': '4 hours',
                           'desc': ['Give yourself a full day of head-to-toe pampering. You’ll unwind with a '
                                    '60-minute Swedish Massage, sink into a 45-minute Foot Spa, drift off during a '
                                    '60-minute Japanese Head Spa, and finish glowing after a 60-minute Spa Facial. '
@@ -35,6 +36,7 @@ PAGE = {'hero': {'title': 'Day Packages',
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': "Mom's Day Out",
                           'price': '$335',
+                          'dur': '2 hr 45 min',
                           'desc': ['This is a spa day every mom can enjoy and great for those who want to make a day '
                                    'of it! This package includes our signature and locally famous Glass Skin Facial, '
                                    'a Korean Lash Lift and Tint and finishes with a 15 minute scalp massage. This '
@@ -46,6 +48,7 @@ PAGE = {'hero': {'title': 'Day Packages',
                           'img': 'mom-s-day-out'},
                          {'name': 'Stress Relief Package',
                           'price': '$285',
+                          'dur': '2 hours',
                           'desc': ['Unwind and rejuvenate with our Stress Relief Package, a thoughtfully curated '
                                    'experience designed to help you find balance and tranquility. Indulge in a '
                                    'soothing Gua Sha facial, a ancient Chinese technique that promotes relaxation '
@@ -57,6 +60,7 @@ PAGE = {'hero': {'title': 'Day Packages',
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Ultimate Relaxation',
                           'price': '$275',
+                          'dur': '2 hours',
                           'desc': ['A soothing Japanese Head Spa combined with a rejuvenating Spa Facial, this '
                                    'comprehensive package offers the ultimate relaxation experience. Indulge in the '
                                    'gentle, tension-relieving techniques that leave you feeling refreshed, renewed, '
@@ -75,6 +79,7 @@ PAGE = {'hero': {'title': 'Day Packages',
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Event Ready',
                           'price': '$250',
+                          'dur': '2 hr 30 min',
                           'desc': ['Makes a great gift or pre-game for the big moments in life! Elevate your event '
                                    'look with the Event Ready package, featuring a rejuvenating Red Carpet Peel with '
                                    'dermaplaning and a luxurious Korean Lash Lift and Tint. Refresh and revitalize '

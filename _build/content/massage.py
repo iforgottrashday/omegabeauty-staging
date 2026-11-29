@@ -72,7 +72,7 @@ PAGE = {'hero': {'title': 'Massage', 'sub': 'A body massage for repair and total
                           'book': 'https://booking.omegabeautycincy.com',
                           'dur': '60 min / 90 min'},
                          {'name': 'Therapeutic Massage',
-                          'price': '$125 / $180 / $225',
+                          'price': '$125 / $185 / $225',
                           'desc': ['A restorative, results‑driven massage designed to ease muscle tension, support '
                                    'recovery, and bring the body back into balance. Your therapist uses slow, '
                                    'intentional techniques and focused pressure, spending extra time on the areas '

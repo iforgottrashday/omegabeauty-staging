@@ -17,6 +17,7 @@ PAGE = {'hero': {'title': 'Scalp Care', 'sub': 'Hydration, detox and relief'},
                'intro': [],
                'items': [{'name': 'Scalp Hydration Ritual',
                           'price': '$155',
+                          'dur': '60 min',
                           'desc': ['A dry, itchy scalp needs nurturing from the inside out. At Omega, our soothing '
                                    'treatments are designed to deeply hydrate, calm irritation, and restore your '
                                    'scalp’s natural barrier. Whether dryness is caused by dehydration, harsh '
@@ -28,6 +29,7 @@ PAGE = {'hero': {'title': 'Scalp Care', 'sub': 'Hydration, detox and relief'},
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Oily Scalp Care',
                           'price': '$155',
+                          'dur': '60 min',
                           'desc': ['An oily scalp needs thoughtful care to bring back its natural harmony. At Omega, '
                                    'our holistic treatments are expertly crafted to balance sebum production, deeply '
                                    'cleanse, and refresh your scalp, never leaving it dry or stripped. Oily roots '
@@ -40,6 +42,7 @@ PAGE = {'hero': {'title': 'Scalp Care', 'sub': 'Hydration, detox and relief'},
                           'img': 'headspa4933'},
                          {'name': 'Scalp Detox',
                           'price': '$155',
+                          'dur': '60 min',
                           'desc': ['A deeply immersive, multi‑sensory ritual designed to rejuvenate the scalp, '
                                    'elevate hair health, and melt away tension. Your experience begins with curated '
                                    'aromatherapy followed by a detailed scalp analysis to tailor every step to your '
@@ -52,6 +55,7 @@ PAGE = {'hero': {'title': 'Scalp Care', 'sub': 'Hydration, detox and relief'},
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Soothing Scalp Relief',
                           'price': '$155',
+                          'dur': '60 min',
                           'desc': ['For those struggling with persistent itchiness, flaking, or scalp inflammation, '
                                    'our specialized treatment offers immediate comfort and visible renewal. At '
                                    'Omega, we blend calming relief with holistic science, clearing away congestion '

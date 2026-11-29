@@ -20,7 +20,7 @@ PAGE = {'hero': {'title': 'Blowout Bar', 'sub': 'The perfect finish to your hair
                                    'polished finish. It’s the perfect add‑on after a Japanese Head Spa, leaving your '
                                    'hair soft, lifted, and beautifully shaped.'],
                           'book': 'https://booking.omegabeautycincy.com',
-                          'dur': '30 min',
+                          'dur': '30 - 45 min',
                           'img': 'omega-blowout'},
                          {'name': 'Styling Service',
                           'price': '$55',

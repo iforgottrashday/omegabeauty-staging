@@ -17,6 +17,7 @@ PAGE = {'hero': {'title': 'Permanent Makeup', 'sub': 'Nail the look. Every singl
                'intro': [],
                'items': [{'name': 'Microblading',
                           'price': '$525',
+                          'dur': '2 hours',
                           'desc': ['Microblading is a form of permanent makeup that creates natural, beautiful '
                                    'eyebrows with a handheld microblade. It’s perfect for people who have '
                                    'overplucked in the past, have thinning brows, or those who want to define, '
@@ -29,6 +30,7 @@ PAGE = {'hero': {'title': 'Permanent Makeup', 'sub': 'Nail the look. Every singl
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Microblading + Shading',
                           'price': '$600',
+                          'dur': '2 hr 30 min',
                           'desc': ['The microblading plus shading technique is a combination of both manual hair '
                                    'strokes and shading into one blended outcome. First microblading is done, then '
                                    'another blade is used to provide a soft “powder” of color to fill the brow. This '
@@ -41,6 +43,7 @@ PAGE = {'hero': {'title': 'Permanent Makeup', 'sub': 'Nail the look. Every singl
                           'img': 'microbladingshading'},
                          {'name': 'Ombre Powder Brows',
                           'price': '$650',
+                          'dur': '2 hr 30 min',
                           'desc': ['Achieve effortlessly flawless, waterproof, and smudge-proof eyebrows with the '
                                    'Ombre permanent makeup technique, perfect for a full make-up look and ideal for '
                                    'those with oily skin. Ombre is permanent powdered brow technique for clients who '
@@ -55,6 +58,7 @@ PAGE = {'hero': {'title': 'Permanent Makeup', 'sub': 'Nail the look. Every singl
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Lip Blushing',
                           'price': '$550',
+                          'dur': '2 hours',
                           'desc': ['Lip blushing is a semi-permanent cosmetic tattooing technique designed to '
                                    'enhance the natural color and shape of your lips. Pigment is softly layered into '
                                    'the lips to create a natural-looking tint, improve symmetry, and give the '

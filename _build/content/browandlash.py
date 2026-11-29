@@ -16,6 +16,7 @@ PAGE = {'hero': {'title': 'Brow & Lash Treatments', 'sub': "Cincinnati's most be
                'intro': [],
                'items': [{'name': 'Korean Lash Lift & Tint + Brow Lamination & Tint',
                           'price': '$195',
+                          'dur': '120 min',
                           'desc': ['Experience the ultimate eye enhancement with this Korean Lash Lift and Tint '
                                    'paired with Brow Lamination and Tint. This combo treatment lifts and darkens '
                                    'lashes while smoothing and defining brows for a polished, lifted appearance. '
@@ -25,6 +26,7 @@ PAGE = {'hero': {'title': 'Brow & Lash Treatments', 'sub': "Cincinnati's most be
                           'img': 'lashlift-tint'},
                          {'name': 'Korean Lash Lift & Tint',
                           'price': '$130',
+                          'dur': '75 min',
                           'desc': ['This is Omega’s signature lash lift — elevated. Our Korean Lash Lift + Tint '
                                    'combines keratin-rich formulas with precision technique to lift, curl, and tint '
                                    'your natural lashes for a soft, jet-black finish that lasts up to 8 weeks. No '
@@ -36,6 +38,7 @@ PAGE = {'hero': {'title': 'Brow & Lash Treatments', 'sub': "Cincinnati's most be
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Brow Lamination & Tint',
                           'price': '$90',
+                          'dur': '60 min',
                           'desc': ['Brow lamination gives you fuller, more defined and perfectly shaped eyebrows. '
                                    'Treatment involves straightening, lifting and taming the eyebrow hairs using '
                                    'special solutions, which allow the hairs to stay in a desired position for 6-8 '
@@ -45,12 +48,14 @@ PAGE = {'hero': {'title': 'Brow & Lash Treatments', 'sub': "Cincinnati's most be
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'The Brow Package',
                           'price': '$125',
+                          'dur': '60 min',
                           'desc': ['The ultimate brow package at Omega. This service includes a brow wax and shape '
                                    'up, brow lift (lamination) and brow tint.'],
                           'book': 'https://booking.omegabeautycincy.com',
                           'img': 'the-brow-package'},
                          {'name': 'Brow Lamination',
                           'price': '$75',
+                          'dur': '45 min',
                           'desc': ['Brow lamination gives you fuller, more defined and perfectly shaped eyebrows. '
                                    'Treatment involves straightening, lifting and taming the eyebrow hairs using '
                                    'special solutions, which allow the hairs to stay in a desired position for 6-8 '
@@ -58,26 +63,22 @@ PAGE = {'hero': {'title': 'Brow & Lash Treatments', 'sub': "Cincinnati's most be
                           'img': 'browlam',
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Classic Lash Extensions',
-                          'price': 'Full Sets Start at $175',
+                          'price': 'Full set $175',
+                          'dur': 'Full set 90 min · 2-week fill $70 · 3-week fill $85',
                           'desc': ['For the most natural look, start here! One lash per lash. Length and style '
                                    'completely customizable.'],
                           'book': 'https://booking.omegabeautycincy.com',
                           'img': 'classic-lash-extensions'},
                          {'name': 'Hybrid Lash Extensions',
-                          'price': 'Full Sets Start at $200',
-                          'desc': ['Experience the ultimate eye enhancement with this Korean Lash Lift and Tint '
-                                   'paired with Brow Lamination and Tint. This combo treatment lifts and darkens '
-                                   'lashes while smoothing and defining brows for a polished, lifted appearance. '
-                                   'Perfect as an add-on to elevate your beauty routine and achieve long-lasting, '
-                                   'professionally groomed results'],
+                          'price': 'Full set $225',
+                          'dur': 'Full set 120 min · 2-week fill $85 · 3-week fill $100',
+                          'desc': ['The perfect blend of natural and drama. A mix of classic lashes and volume fans. Length and style completely customizable.'],
                           'img': 'hybrid-lash-extensions',
                           'book': 'https://booking.omegabeautycincy.com'},
                          {'name': 'Volume Lash Extensions',
-                          'price': 'Full Sets Start at $220',
-                          'desc': ['A lash lift is a fantastic, natural way to achieve an eye-catching look that’s '
-                                   'effortless every day. Lash lifts combine the perfect curl with custom tint, so '
-                                   'it’s easy to enjoy a mascara and curl look without all the effort. Omega Beauty '
-                                   'lash lifts will last up to eight weeks, so everyday beauty is super simple!'],
+                          'price': 'Full set $275',
+                          'dur': 'Full set 120 min · 2-week fill $105 · 3-week fill $130',
+                          'desc': ['Full send on the drama! Handmade fans applied to each individual lash. Length and style completely customizable.'],
                           'book': 'https://booking.omegabeautycincy.com',
                           'img': 'volume-lash-extensions'}]},
               {'type': 'text',
