@@ -345,7 +345,7 @@ def footer():
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="/" class="foot-logo"><picture><source srcset="/assets/omega-logo-footer.webp" type="image/webp"><img src="/assets/omega-logo-footer.png" width="880" height="238" alt="Omega Beauty &amp; Wellness" loading="lazy" decoding="async"></picture></a>
+        <a href="/" class="foot-logo"><picture><source srcset="/assets/omega-logo-footer.webp" type="image/webp"><img src="/assets/omega-logo-footer.png" width="880" height="234" alt="Omega Beauty &amp; Wellness" loading="lazy" decoding="async"></picture></a>
         <p>Cincinnati's luxury day spa since 2019. By appointment only.</p>
         <p><a href="{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <p><a {x(IG)}>Instagram</a> · <a {x(FB)}>Facebook</a></p>
