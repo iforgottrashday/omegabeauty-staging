@@ -633,19 +633,26 @@ page("/enhancements", "Enhancements | Omega Beauty & Wellness",
      ld=[crumbs_ld([("/", "Home"), ("/enhancements", "Enhancements")])], img="lashlift-tint")
 
 # ------------------------------------------------------------------ home
+# Home page gallery: 10 photos in an editorial mosaic; photos 1 and 8 are shown large.
+HOME_GALLERY = ["japanese-head-spa", "gallery-8", "gallery-4", "red-jelly-mask-facial", "gallery-11",
+                "gallery-13", "gallery-14", "gallery-6", "gallery-16", "gallery-18"]
 GALLERY = ["gallery-4", "japanese-head-spa", "gallery-5", "gallery-6", "red-jelly-mask-facial", "gallery-8", "mom-s-day-out", "gallery-9", "gallery-10",
            "gallery-11", "gallery-12", "gallery-13", "gallery-14", "gallery-15", "gallery-16", "gallery-17", "gallery-18", "gallery-19",
            "historic-architecture", "gallery-21", "day-spa-room", "gallery-23", "gallery-24", "gallery-25", "sounds-of-water"]
-def gallery_html(names, alt="Inside Omega Beauty & Wellness", bento=False):
-    """Photo grid; tap a photo to see it full size. bento=True: first photo large, the rest uniform squares (use 1 + 4n photos)."""
+def gallery_html(names, alt="Inside Omega Beauty & Wellness", bento=False, big=()):
+    """Photo grid; tap a photo to see it full size.
+    bento=True: first photo large, the rest uniform squares (use 1 + 4n photos).
+    big=(i, j, ...): editorial mosaic of uniform squares where those photos are 2x2 (home page uses (0, 7) with 10 photos)."""
     out = ""
+    bigs = set(big) or ({0} if bento else set())
     for k, n in enumerate(names):
         s = SIZES[n]
         full = f"/images/{n}-{s['widths'][-1]}.webp"
         a = ALT.get(n) or alt
-        sizes = "(max-width: 700px) 100vw, 50vw" if (bento and k == 0) else "(max-width: 700px) 50vw, 25vw"
-        out += f'<button type="button" data-full="{full}" aria-label="View larger: {esc(a)}">{pic(n, a, sizes)}</button>'
-    return f'<div class="{"bento" if bento else "gallery"}">{out}</div>'
+        sizes = "(max-width: 700px) 100vw, 50vw" if k in bigs else "(max-width: 700px) 50vw, 25vw"
+        cls = ' class="big"' if k in bigs else ""
+        out += f'<button type="button"{cls} data-full="{full}" aria-label="View larger: {esc(a)}">{pic(n, a, sizes)}</button>'
+    return f'<div class="{"bento" if (bento or big) else "gallery"}">{out}</div>'
 
 pillars = "".join(card(p, t, i, b, m, "(max-width: 1000px) 50vw, 33vw") for p, t, i, b, m in [
     ("/experiences", "Luxury day spa", "japanese-head-spa", "Home of Cincinnati's original Japanese Head Spa and more experiences that will take your breath away.", "Experiences"),
@@ -695,7 +702,7 @@ home_body = f'''<section class="hero on-dark" style="padding:0">
   <div class="wrap">
     <div class="head"><div><div class="eyebrow">Photo gallery</div><h2>The experience, ambiance and results</h2></div>
       <a class="link" {x(IG)}>Follow on Instagram</a></div>
-    {gallery_html(GALLERY[:16])}
+    {gallery_html(HOME_GALLERY, big=(0, 7))}
   </div>
 </section>
 {hours_section()}

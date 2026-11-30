@@ -289,7 +289,8 @@ ul.plain li { margin: 0 0 8px; }
 .gallery img { width: 100%; }
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .bento button { all: unset; display: block; cursor: zoom-in; overflow: hidden; aspect-ratio: 1; background: var(--oat); }
-.bento button:first-child { grid-column: span 2; grid-row: span 2; }
+.bento { grid-auto-flow: dense; }
+.bento button:first-child, .bento button.big { grid-column: span 2; grid-row: span 2; }
 .bento img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
 .bento button:hover img { transform: scale(1.04); }
 .bento button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
