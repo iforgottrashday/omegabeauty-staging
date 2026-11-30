@@ -381,7 +381,8 @@ ul.plain li { margin: 0 0 8px; }
 .foot-grid ul { list-style: none; padding: 0; margin: 0; }
 .foot-grid li { margin-bottom: 8px; }
 .foot-grid address { font-style: normal; }
-.foot-logo img { width: 170px; margin-bottom: 22px; }
+.foot-logo { display: inline-block; }
+.foot-logo img { display: block; width: 220px; max-width: 70vw; height: auto; margin-bottom: 26px; }
 .foot-base { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.18); margin-top: 56px; padding-top: 28px;
   font: 400 11px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
 @media (max-width: 960px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
