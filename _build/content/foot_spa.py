@@ -20,7 +20,7 @@ PAGE = {'hero': {'title': 'Foot Spa', 'sub': 'All heels welcome.'},
                                    'the ground up. This treatment features a warm soak, gentle exfoliation, and a '
                                    'hydrating massage, with extended massage time for the legs, calves and feet.'],
                           'book': 'https://booking.omegabeautycincy.com',
-                          'img': 'foot-spa'}]},
+                          'img': 'foot-spa-massage-blue-water'}]},
               {'type': 'text',
                'title': 'Benefits',
                'intro': ['A Foot Spa offers a range of benefits, including:'],

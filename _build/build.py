@@ -72,10 +72,10 @@ EXPERIENCES = [  # (path, menu label, card title, image, blurb)
     ("/facials", "Facials, Peels & Sculpting", "Facials", "spa-facial", "World-class facials, peels and sculpting."),
     ("/massage", "Massage", "Massage", "body-massage", "A body massage for repair and total relaxation."),
     ("/asmr", "ASMR", "ASMR", "scratch-therapy-asmr-experience", "Nurture your senses for balance and clarity."),
-    ("/foot-spa", "Foot Spa", "Foot Spa", "foot-spa", "All heels welcome."),
+    ("/foot-spa", "Foot Spa", "Foot Spa", "foot-spa-massage-blue-water", "All heels welcome."),
     ("/blowout-bar", "Blowout Bar", "Blowout Bar", "signature-wash-and-blowout", "The perfect finish to your hair."),
     ("/daypackages", "Day Packages", "Day Packages", "kidspa", "Indulge in a day of pampering."),
-    ("/add-ons", "Add-Ons", "Add-Ons", "add-ons-head-spa", "Customize your spa day."),
+    ("/add-ons", "Add-Ons", "Add-Ons", "dermaplaning-facial-add-on", "Customize your spa day."),
 ]
 ENHANCEMENTS = [
     ("/browandlash", "Brows & Lashes", "Brows & Lashes", "lashlift-tint", "Cincinnati's most beautiful brows."),
@@ -229,7 +229,7 @@ HEROES = {
     "/japaneseheadspa": ("head-spa-water-halo", "50% 35%"), "/facials": ("esthetician-facial-treatment", "50% 40%"),
     "/massage": ("hot-stone-massage", "50% 50%"), "/asmr": ("asmr-scratch-therapy-claws", "50% 50%"),
     "/foot-spa": ("omega-foot-spa", "50% 60%"), "/blowout-bar": ("otr-blowout-bar-wide", "50% 50%", "bright"),
-    "/daypackages": ("head-spa-scalp-treatment", "50% 50%"), "/add-ons": ("head-and-neck-massage", "50% 50%"),
+    "/daypackages": ("head-spa-scalp-treatment", "50% 50%"), "/add-ons": ("dermaplaning-facial-add-on", "50% 58%"),
     "/browandlash": ("lash-lift-application", "50% 40%"), "/permanentmakeup": ("otr-facial-room-wide", "50% 50%"),
     "/microneedling": ("facial-skin-treatment-hands", "50% 88%"), "/hairrestoration": ("head-spa-halo-rinse", "50% 45%"),
     "/scalpcare": ("head-spa-scalp-wash", "50% 50%"), "/spraytan": ("west-lobby", "50% 50%", "bright"),
@@ -571,11 +571,11 @@ page("/add-ons", "Add-Ons | Omega Beauty & Wellness",
     <p class="lede">Make it yours. When booking, begin by selecting a service and then choose your favorite customizations.</p>
     <div class="btns"><a class="btn" {x(SERVICES_URL)}>Book now</a><a class="btn ghost" href="#menu">See add-ons</a></div>
   </div>
-  <div class="ph-img">{pic("add-ons-head-spa", "Spa add-ons at Omega", "(max-width: 900px) 100vw, 50vw", eager=True)}</div>
+  <div class="ph-img">{pic("dermaplaning-facial-add-on", "Spa add-ons at Omega", "(max-width: 900px) 100vw, 50vw", eager=True)}</div>
 </section>
 <section id="menu"><div class="wrap"><div class="cols3">{cols}</div></div></section>
 {related("/add-ons")}{cta_band()}''',
-     ld=[crumbs_ld([("/", "Home"), ("/experiences", "Experiences"), ("/add-ons", "Add-Ons")])], img="add-ons-head-spa")
+     ld=[crumbs_ld([("/", "Home"), ("/experiences", "Experiences"), ("/add-ons", "Add-Ons")])], img="dermaplaning-facial-add-on")
 
 # ------------------------------------------------------------------ waxing
 WAX = [("Facial Waxing", [("Brow Wax and Shape Up", "$35")]),

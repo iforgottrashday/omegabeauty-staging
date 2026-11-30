@@ -97,4 +97,6 @@ ALT = {
     "quinn-webster": "Quinn Webster, general manager of Omega Beauty & Wellness, at Omega OTR in Cincinnati",
     "omega-otr-grand-opening": "Ribbon cutting with the Omega team at the Omega OTR grand opening",
     "extension-comfort-head-spa-halo-rinse": "Halo waterfall rinse over long hair during an Extension Comfort Head Spa at Omega Beauty & Wellness, Cincinnati",
+    "foot-spa-massage-blue-water": "Therapist massaging a client's feet over a glowing blue foot spa basin at Omega Beauty & Wellness, Cincinnati",
+    "dermaplaning-facial-add-on": "Esthetician in black gloves dermaplaning around a client's lips during a facial at Omega Beauty & Wellness, Cincinnati",
 }

@@ -66,16 +66,6 @@ PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peel
                                    'just pure skin nutrition.'],
                           'book': 'https://booking.omegabeautycincy.com',
                           'img': 'red-jelly-mask-facial'},
-                         {'name': 'Tea & Honey Facial',
-                          'price': '$165',
-                          'dur': '75 min · Omega West only',
-                          'desc': ['Immerse your skin in a warm, organic ritual that both awakens and calms. Our Tea '
-                                   '& Honey Facial blends antioxidant‑rich teas with the healing sweetness of raw '
-                                   'honey to create a deeply soothing, sensory experience. Gentle warmth, natural '
-                                   'botanicals, and soft aromatic notes work together to hydrate, comfort, and '
-                                   'restore balance.'],
-                          'book': 'https://booking.omegabeautycincy.com',
-                          'img': 'west-treatment-room'},
                          {'name': 'Spa Facial',
                           'price': '$125',
                           'desc': ['Designed to deeply cleanse, exfoliate, and nourish the skin while providing '
