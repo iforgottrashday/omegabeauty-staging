@@ -37,6 +37,7 @@ Neutrals, white and black only (ink #1a1a1a, linen #f4f1ec, oat #ece7e0, hairlin
 - Website chat: Zenoti HyperConnect SmartBot ("Roxanne"). IDs in `SMARTBOT_ORG`/`SMARTBOT_CENTER` in build.py (from HyperConnect > Settings > SmartBot > Webbot Settings > Script); look/colors are set in Zenoti, not here. Loads on staging and live; mobile offset in style.css.
 - Phone 513-402-2216 · clients@omegabeautycincy.com
 - DNS is in **Cloudflare** (registrar GoDaddy). See GO-LIVE.md before touching any record.
+- Live since 2026-11-29: `@` (4 GitHub A records) and `www` (CNAME iforgottrashday.github.io) are **Proxied** (orange cloud), SSL/TLS mode **Full** (not strict). Cloudflare serves the HTTPS certificate; GitHub can't issue its own while proxied, so leave GitHub's Enforce HTTPS alone. Don't switch these to DNS only or Full (strict) without a working GitHub certificate, or the site goes down. Full DNS export from before the switch: Michele's `omegabeautycincy.com.txt`.
 
 ## Publishing to live
 ```

@@ -32,7 +32,9 @@ Then in the staging repo's Pages settings, tick **Enforce HTTPS** once it's offe
 ## 3. Review staging
 Open staging.omegabeautycincy.com on a phone and a computer. Check prices, durations, booking buttons, hours and photos on every page. Fix anything in `_build/content/` or `_build/build.py`, rebuild, push, re-check.
 
-## 4. Go live (when you're ready)
+## 4. Go live (done 2026-11-29)
+
+> What actually happened: with the records on DNS only, HTTPS failed until GitHub issued a certificate. Fix used: set the four `@` A records and `www` to **Proxied** and SSL/TLS mode to **Full**. Keep it that way.
 Do this on a quiet day/time, not a busy booking morning.
 
 **Before:** take a screenshot of the full Cloudflare DNS list for omegabeautycincy.com, so anything can be put back.
@@ -64,5 +66,5 @@ Do this on a quiet day/time, not a busy booking morning.
 - **Booking, gift cards, client logins:** unchanged, they were always Zenoti.
 - **Meta Pixel (685513925176704) and TikTok Pixel:** on the live site (not staging). Page views plus custom `BookNowClick`, `GiftCardClick` and `CallClick` events.
 - **Wix Analytics:** goes away. Add a Google Analytics 4 ID to `GA4` in `_build/build.py` if you want visit stats, or turn on Cloudflare Web Analytics (free, no code needed).
-- **Wix live chat bubble:** goes away. Phone, email and a sticky Call / Book bar on phones replace it.
+- **Wix live chat bubble:** replaced by Zenoti's SmartBot web chat (see CLAUDE.md), plus the sticky Call / Book bar on phones.
 - **/terms-conditions, /privacy-policy, /shipping-policy:** these were unfilled Wix templates; they now forward to /policies.
