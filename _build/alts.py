@@ -96,4 +96,5 @@ ALT = {
     "michele-silvers": "Michele Silvers, owner and founder of Omega Beauty & Wellness, holding her cat among the plants at Omega OTR",
     "quinn-webster": "Quinn Webster, general manager of Omega Beauty & Wellness, at Omega OTR in Cincinnati",
     "omega-otr-grand-opening": "Ribbon cutting with the Omega team at the Omega OTR grand opening",
+    "extension-comfort-head-spa-halo-rinse": "Halo waterfall rinse over long hair during an Extension Comfort Head Spa at Omega Beauty & Wellness, Cincinnati",
 }

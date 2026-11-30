@@ -55,7 +55,7 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
                                    '60-minute ritual for the scalp and face. Features scalp analysis, purifying deep '
                                    'cleanse, intentional scalp massage, aromatherapy and halo waterfall rinse.'],
                           'book': 'https://booking.omegabeautycincy.com',
-                          'img': 'west-head-spa-halo-2'},
+                          'img': 'extension-comfort-head-spa-halo-rinse'},
                          {'name': 'The Junior Head Spa Ritual',
                           'price': '$80',
                           'dur': '45 min',
