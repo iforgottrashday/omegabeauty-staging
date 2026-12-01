@@ -392,3 +392,14 @@ ul.plain li { margin: 0 0 8px; }
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .card .img img { transition: none; } }
+
+/* ---------- location facial pages ---------- */
+.split-info { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 28px; }
+.split-info address { font-style: normal; font-size: 1.15rem; line-height: 1.6; margin-bottom: 14px; }
+.split-info p { color: var(--muted, #6b645b); margin: 0 0 10px; }
+.split-info table { width: 100%; border-collapse: collapse; }
+.split-info th, .split-info td { text-align: left; padding: 8px 0; border-bottom: 1px solid #e4dfd8; font-weight: 400; }
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
+.photo-pair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.post-cta { margin-top: 40px; padding: 22px 24px; background: #f4f1ec; border-left: 2px solid #1a1a1a; }
+@media (max-width: 760px) { .split-info, .photo-pair { grid-template-columns: 1fr; gap: 24px; } }

@@ -230,6 +230,7 @@ HEROES = {
     "/massage": ("hot-stone-massage", "50% 50%"), "/asmr": ("asmr-scratch-therapy-claws", "50% 50%"),
     "/foot-spa": ("omega-foot-spa", "50% 60%"), "/blowout-bar": ("otr-blowout-bar-wide", "50% 50%", "bright"),
     "/daypackages": ("head-spa-scalp-treatment", "50% 50%"), "/add-ons": ("dermaplaning-facial-add-on", "50% 58%"),
+ "/facials-over-the-rhine": ("otr-facial-room-wide", "50% 50%"), "/facials-west-side": ("west-treatment-room", "50% 50%"),
     "/browandlash": ("lash-lift-application", "50% 40%"), "/permanentmakeup": ("otr-facial-room-wide", "50% 50%"),
     "/microneedling": ("facial-skin-treatment-hands", "50% 88%"), "/hairrestoration": ("head-spa-halo-rinse", "50% 45%"),
     "/scalpcare": ("head-spa-scalp-wash", "50% 50%"), "/spraytan": ("west-lobby", "50% 50%", "bright"),
@@ -484,7 +485,7 @@ def know_block(sec):
     t = sec["type"]
     inner = ""
     if sec.get("intro"):
-        inner += "".join(f"<p>{esc(p)}</p>" if isinstance(p, str) else f'<p><a {x(p["href"])}>{esc(p["link"])}</a></p>' for p in sec["intro"])
+        inner += "".join(f"<p>{esc(p)}</p>" if isinstance(p, str) else (f'<p><a class="link" href="{esc(p["href"])}">{esc(p["link"])}</a></p>' if p["href"].startswith("/") else f'<p><a {x(p["href"])}>{esc(p["link"])}</a></p>') for p in sec["intro"])
     if t == "faq":
         inner += '<div class="faq">' + "".join(
             f'<details><summary>{esc(q["q"])}</summary><div class="ans">{paras(q["a"])}</div></details>' for q in sec["items"]) + "</div>"
@@ -552,6 +553,75 @@ for mod in ["japaneseheadspa", "facials", "massage", "asmr", "foot_spa", "blowou
     service_page(mod, "Experiences")
 for mod in ["browandlash", "permanentmakeup", "microneedling", "hairrestoration", "scalpcare", "spraytan"]:
     service_page(mod, "Enhancements")
+
+
+# ------------------------------------------------------------------ location facial pages (local SEO: "facials Cincinnati")
+FACIAL_LOCS = {
+    "otr": dict(path="/facials-over-the-rhine", h1="Facials in Over-the-Rhine",
+        sub="Glass Skin, signature and sculpting facials at Omega OTR, 212 W 12th Street",
+        seo="Facials in Over-the-Rhine (OTR), Cincinnati | Omega Beauty & Wellness",
+        desc="Luxury facials in Over-the-Rhine at Omega OTR, 212 W 12th Street, Cincinnati. Glass Skin, signature, hydrating and acne facials from $90. Book online.",
+        intro=["Omega OTR is our Over-the-Rhine spa: Mediterranean gardens in the middle of the city, with old stone, dense greenery and "
+               "quiet treatment rooms a few blocks from Washington Park. It’s an easy escape from downtown, the Banks or a day of errands on Vine.",
+               "Every facial on our menu is offered here, from the 45-minute Bearcat Facial to the 90-minute Glass Skin Facial."],
+        picks=["Glass Skin Facial", "Omega Signature Facial", "Advanced Sculpting Facial", "Intense Hydration Facial", "Acne Facial", "Bearcat Facial"],
+        photos=["otr-facial-room-purple", "otr-facial-room-2", "otr-quiet-room-lanterns"]),
+    "west": dict(path="/facials-west-side", h1="Facials on the West Side",
+        sub="Glass Skin, signature and sculpting facials at Omega West, 5981 Harrison Ave",
+        seo="Facials on Cincinnati's West Side (Dent) | Omega Beauty & Wellness",
+        desc="Luxury facials on Cincinnati's West Side at Omega West, 5981 Harrison Ave in Dent. Glass Skin, signature, hydrating and acne facials from $90. Free parking.",
+        intro=["Omega West is our West Side spa, a hometown favorite in Dent: earthy, moody and serene, with all-private treatment rooms "
+               "and free parking right out front. Close to home for Bridgetown, Green Township, Cheviot, Westwood and Harrison.",
+               "Every facial on our menu is offered here, from the 45-minute Bearcat Facial to the 90-minute Glass Skin Facial."],
+        picks=["Glass Skin Facial", "Omega Signature Facial", "Advanced Sculpting Facial", "Intense Hydration Facial", "Calm Skin Facial", "Gentleman's Facial"],
+        photos=["west-treatment-room", "west-room-door", "west-water-wall"]),
+}
+def facial_location_page(loc):
+    F = FACIAL_LOCS[loc["id"]]
+    FP = load("facials").PAGE
+    items = {it["name"]: it for sec in FP["sections"] if sec["type"] == "menu" for it in sec["items"]}
+    picks = [items[n] for n in F["picks"]]
+    other = next(l for l in LOCATIONS if l["id"] != loc["id"])
+    oF = FACIAL_LOCS[other["id"]]
+    notes = "".join(f"<p>{esc(n)}</p>" for n in loc["notes"])
+    body = f"""<section class="page-hero" style="padding:0">
+  <div class="txt">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/facials">Facials</a></div>
+    <div class="eyebrow">{esc(loc["name"])} · {esc(loc["area"])}</div>
+    <h1>{esc(F["h1"])}</h1>
+    <p class="lede">{esc(F["sub"])}</p>
+    <div class="copy">{paras(F["intro"])}</div>
+    <div class="btns"><a class="btn" {x(BOOK)}>Book a facial</a><a class="btn ghost" href="#menu">See favorites</a></div>
+  </div>
+  <div class="ph-img">{pic(F["photos"][0], "", "(max-width: 900px) 100vw, 50vw", eager=True)}</div>
+</section>
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow">{esc(loc["name"])}</div><h2>Facial favorites</h2></div>
+      <a class="link" href="/facials">See the full facial menu</a></div>
+    {menu_html(picks)}
+  </div>
+</section>
+<section class="bg-linen">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow">Visit</div><h2>{esc(loc["name"])}</h2></div><a class="link" {x(loc["map"])}>Get directions</a></div>
+    <div class="split-info">
+      <div><address>{esc(loc["street"])}<br>Cincinnati, OH {loc["zip"]}</address>
+        <p><a href="{TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>{notes}
+        <p>Prefer the {esc(other["area"])}? <a class="link" href="{oF["path"]}">See facials at {esc(other["name"])}</a></p></div>
+      <div><table>{hours_rows(loc)}</table></div>
+    </div>
+    <div class="photo-pair">{"".join(pic(n, "", "(max-width: 700px) 100vw, 50vw") for n in F["photos"][1:])}</div>
+  </div>
+</section>""" + cta_band()
+    services = [{"@type": "Service", "name": it["name"], "serviceType": "Facial", "description": " ".join(it["desc"])[:300],
+                 "provider": {"@id": f"{CANON}/#{loc['id']}"}, "areaServed": {"@type": "City", "name": "Cincinnati"}, "url": url_of(F["path"]),
+                 **({"offers": {"@type": "Offer", "price": first_price(it["price"]), "priceCurrency": "USD", "url": BOOK}} if first_price(it["price"]) else {})}
+                for it in picks]
+    ld = [crumbs_ld([("/", "Home"), ("/facials", "Facials"), (F["path"], F["h1"])]), spa_ld(loc)] + services
+    page(F["path"], F["seo"], F["desc"], body, ld=ld, img=F["photos"][0])
+for loc in LOCATIONS:
+    facial_location_page(loc)
 
 # ------------------------------------------------------------------ add-ons
 ADDONS = [
@@ -913,6 +983,12 @@ def post_body(blocks):
         elif t == "img" and b[1] in SIZES:
             out += f'<figure>{pic(b[1], b[2], "(max-width: 760px) 100vw, 720px")}{f"<figcaption>{esc(b[2])}</figcaption>" if b[2] and not b[2].lower().startswith(("img", "image")) else ""}</figure>'
     return out
+def facial_cta(p):
+    if not ({"Skincare", "Facials"} & set(p["cats"])):
+        return ""
+    return ('<p class="post-cta"><b>Ready for a professional reset?</b> Our estheticians build every facial around your skin. '
+            '<a href="/facials">See our facials in Cincinnati</a>, available in <a href="/facials-over-the-rhine">Over-the-Rhine</a> '
+            'and on the <a href="/facials-west-side">West Side</a>.</p>')
 for p in POSTS:
     others = [q for q in POSTS if q is not p][:3]
     cat = p["cats"][0] if p["cats"] else ""
@@ -921,7 +997,7 @@ for p in POSTS:
   <div class="post-head"><div class="crumbs"><a href="/blog">Blog</a>{f' / <a href="/blog/categories/{catslug}">{esc(cat)}</a>' if catslug else ""}</div>
     <h1>{esc(p["title"])}</h1><div class="byline">By {esc(p["author"])} · {esc(nice_date(p["date"]))}</div></div>
   <div class="post-cover">{pic(p["cover"], p["title"], "(max-width: 1000px) 100vw, 1000px", eager=True)}</div></div></section>
-<section style="border-top:0"><div class="wrap"><article class="prose">{post_body(p["body"])}</article></div></section>
+<section style="border-top:0"><div class="wrap"><article class="prose">{post_body(p["body"])}{facial_cta(p)}</article></div></section>
 <section class="bg-linen"><div class="wrap"><div class="head"><div><div class="eyebrow">Keep reading</div><h2>More from the journal</h2></div><a class="link" href="/blog">All posts</a></div>
   <div class="posts">{"".join(post_card(q) for q in others)}</div></div></section>{cta_band()}'''
     ld = [crumbs_ld([("/", "Home"), ("/blog", "Blog"), (f"/post/{p['slug']}", p["title"])]),

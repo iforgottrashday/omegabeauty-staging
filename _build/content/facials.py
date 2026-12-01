@@ -1,9 +1,11 @@
 """Content for /facials. Imported from Wix; edit freely, then run python3 _build/build.py"""
 
-PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peels and sculpting'},
- 'intro': ['Pamper your skin with the luxury it deserves at Omega Beauty. Our wide range of facial treatments target '
-           'concerns like acne, dehydration, dullness, sensitivity, fine lines, and uneven texture, using advanced '
-           'techniques and high-performance skincare.'],
+PAGE = {'hero': {'title': 'Facials in Cincinnati',
+          'sub': 'Glass Skin, signature, hydrating and sculpting facials in Over-the-Rhine and on the West Side'},
+ 'intro': ['Your skin works hard. Let it clock out for an hour. Omega Beauty & Wellness offers luxury facials in '
+           'Cincinnati at two spas: Omega OTR on 12th Street in Over-the-Rhine and Omega West on Harrison Avenue. '
+           'Every facial is tailored to what your skin needs that day, whether that’s breakouts, dryness, dullness, '
+           'redness, fine lines or uneven texture, using advanced techniques and high-performance skincare.'],
  'sections': [{'type': 'menu',
                'title': 'Skin Treatments',
                'intro': ['Not sure where to start? Book a 30-minute skin care consultation. We’ll look at your skin, '
@@ -241,9 +243,40 @@ PAGE = {'hero': {'title': 'Facial Treatments', 'sub': 'World-class facials, peel
                                   'softness, smoothness, and overall radiance.'},
                          {'term': 'Targeted Concerns',
                           'text': 'Customized serums and treatment steps address specific concerns such as dryness, '
-                                  'sensitivity, acne, or signs of aging, supporting long‑term skin improvement.'}]}],
+                                  'sensitivity, acne, or signs of aging, supporting long‑term skin improvement.'}]},
+              {'type': 'faq',
+               'title': 'Facial FAQs',
+               'intro': [],
+               'items': [{'q': 'How much does a facial cost at Omega?',
+                          'a': ['Our facials in Cincinnati range from $90 for the 45-minute Bearcat Facial to $199 '
+                                'for the 90-minute Glass Skin Facial and the Advanced Sculpting Facial. Most '
+                                '60-minute facials are $125 to $165. Chemical peels are $100 and $250.']},
+                         {'q': 'Which facial is right for me?',
+                          'a': ['If you want visible glow, start with the Glass Skin Facial. For a fully customized '
+                                'treatment, book the Omega Signature Facial. Breakouts call for the Acne Facial, '
+                                'redness and sensitivity for the Calm Skin Facial. Not sure? Book a skin care '
+                                'consultation and we’ll build a plan with you.']},
+                         {'q': 'What’s the best facial for Cincinnati winter skin?',
+                          'a': ['Cold air outside and dry heat inside pull moisture from your skin. The Intense '
+                                'Hydration Facial and the Skin Food Facial replenish and strengthen the skin '
+                                'barrier, and the Calm Skin Facial soothes winter redness.']},
+                         {'q': 'Where can I get a facial at Omega?',
+                          'a': ['Every facial on this menu is offered at both spas: Omega OTR at 212 W 12th Street '
+                                'in Over-the-Rhine (45202) and Omega West at 5981 Harrison Ave, Suite 4 (45248).']},
+                         {'q': 'Do you offer facials for men?',
+                          'a': ['Yes. The Gentleman’s Facial targets shaving irritation, clogged pores and rough '
+                                'texture, and The Omega Man adds deep cleansing and sculpting for a sharper look.']},
+                         {'q': 'How often should I get a facial?',
+                          'a': ['Most skin does well with a facial every four to six weeks, about one full skin '
+                                'cycle. Your esthetician will suggest a rhythm that fits your skin and goals.']}]},
+              {'type': 'text',
+               'title': 'Facials at both spas',
+               'intro': ['Prefer one spa over the other? See what makes each one special:',
+                         {'link': 'Facials in Over-the-Rhine at Omega OTR', 'href': '/facials-over-the-rhine'},
+                         {'link': 'Facials on the West Side at Omega West', 'href': '/facials-west-side'}],
+               'items': []}],
  'about_title': 'More About Facials',
  'path': '/facials',
- 'seo_title': 'Facials, Peels and Sculpting | Omega Beauty & Wellness',
- 'desc': 'Omega is home of world class facials, face sculpting and chemical peels right in Cincinnati Ohio. Brighten '
-         'and nourish in a tranquil and luxurious setting.'}
+ 'seo_title': 'Facials in Cincinnati | Glass Skin, Peels & Sculpting | Omega',
+ 'desc': 'Luxury facials in Cincinnati at Omega OTR in Over-the-Rhine and Omega West. Glass Skin, signature, '
+         'hydrating and acne facials, peels and sculpting from $90. Book online.'}
