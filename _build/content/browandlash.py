@@ -15,7 +15,7 @@ PAGE = {'hero': {'title': 'Brow & Lash Treatments', 'sub': "Cincinnati's most be
                'title': 'Services',
                'intro': [],
                'items': [{'name': 'Korean Lash Lift & Tint + Brow Lamination & Tint',
-                          'price': '$195',
+                          'price': '$220',
                           'dur': '120 min',
                           'desc': ['Experience the ultimate eye enhancement with this Korean Lash Lift and Tint '
                                    'paired with Brow Lamination and Tint. This combo treatment lifts and darkens '
