@@ -17,7 +17,7 @@ PAGE = {'hero': {'title': 'ASMR', 'sub': 'Nurture your senses for balance and cl
                           'img': 'hairplay'},
                          {'name': 'Scratch Therapy',
                           'price': '$125',
-                          'desc': ['Designed as a full‑body sensory reset featuring gentle scalp scratching and '
+                          'desc': ['Designed as a deeply calming sensory reset featuring gentle scalp scratching and '
                                    'light ASMR‑style touch across the scalp, neck, back, and shoulders. This '
                                    'rhythmic, tingle‑inducing ritual stimulates circulation, calms the nervous '
                                    'system, and delivers instant relaxation for complete rejuvenation.'],
