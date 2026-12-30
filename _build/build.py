@@ -238,6 +238,8 @@ HEROES = {
     "/careers": ("otr-hallway-curtains", "50% 50%", "bright"), "/contact": ("west-reception-retail", "50% 50%", "bright"),
     "/policies": ("otr-candle-wall", "50% 55%"), "/blog": ("otr-product-bottles", "50% 50%", "bright"),
 }
+if not HOL.SHOW:  # the off-season /holiday page uses the regular photo hero
+    HEROES["/holiday"] = ("head-spa-water-halo", "50% 35%")
 def photo_hero(path, body):
     """Turn a page's plain/split title block into a full-width photo hero (text over the photo)."""
     key = path if path in HEROES else ("/blog" if path.startswith("/blog") else None)
@@ -937,8 +939,26 @@ page("/policies", "Policies | Omega Beauty & Wellness",
 # ------------------------------------------------------------------ holiday
 # The Holiday Collection keeps its own festive design (gold foil, falling sparkles) from the original landing page.
 # Body: _build/content/holiday.html · styles: assets/holiday.css (scoped under .hx) · switches: _build/content/holiday.py
+def holiday_off_season():
+    o, b = HOL.OFF, HOL.OFF["bonus"]
+    bonus = (f'''<section class="bg-linen"><div class="wrap center"><div class="eyebrow">{esc(b["eyebrow"])}</div><h2>{esc(b["title"])}</h2>
+  <p class="copy" style="margin:20px auto 0">{esc(b["text"])}</p></div></section>''' if b else "")
+    cards = "".join(card(p, t, i, d) for p, _, t, i, d in EXPERIENCES[:4])
+    page("/holiday", o["seo_title"], o["seo_desc"],
+         f'''<section class="page-hero plain"><div class="txt"><div class="eyebrow">{esc(o["eyebrow"])}</div><h1>{esc(o["title"])}</h1>
+  <p class="lede">{esc(o["lede"])}</p>
+  <div class="btns"><a class="btn" {x(BOOK)}>Book now</a><a class="btn ghost" href="/experiences">Browse the menu</a></div></div></section>
+{bonus}
+<section><div class="wrap"><div class="head"><div><div class="eyebrow">Always in season</div><h2>Find your ritual</h2></div><a class="link" href="/experiences">Browse all experiences</a></div>
+  <div class="cards">{cards}</div></div></section>
+{cta_band(cls="bg-linen" if not b else "")}''',
+         ld=[crumbs_ld([("/", "Home"), ("/holiday", "The Holiday Collection")])])
+
 HOL_V = hashlib.md5((ROOT / "assets/holiday.css").read_bytes()).hexdigest()[:8]
-page("/holiday", "The Holiday Collection | Omega Beauty & Wellness",
+if not HOL.SHOW:
+    holiday_off_season()
+else:
+  page("/holiday", "The Holiday Collection | Omega Beauty & Wellness",
      "Omega Beauty's limited-edition holiday menu: Winter Solstice Head Spa, Merry & Bright facials, Silent Night ASMR and more. Plus a 10% bonus on gift cards through Christmas Day.",
      (ROOT / "_build/content/holiday.html").read_text(),
      ld=[crumbs_ld([("/", "Home"), ("/holiday", "Holidays")])] + [

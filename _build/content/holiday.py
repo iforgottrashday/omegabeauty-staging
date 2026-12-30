@@ -1,7 +1,21 @@
 """Holiday page (/holiday) content. Imported from the Holiday Collection landing page that was embedded on Wix.
-Set SHOW = False after the season to hide it from the menu and the announcement bar (the page itself stays up)."""
+SHOW = True:  in season. Banner, menu link, home-page band and the full festive /holiday page.
+SHOW = False: off season. All of those are hidden and /holiday becomes a short "season's over" page (OFF below), so
+              the address keeps its Google history and old links still work. Update dates, prices and code before turning it back on."""
 
-SHOW = True
+SHOW = False
+
+# Off-season version of /holiday
+OFF = {
+    "seo_title": "The Holiday Collection | Omega Beauty & Wellness",
+    "seo_desc": "Our holiday spa menu has wrapped for the season. Explore head spas, facials, massage and more all year at Omega Beauty & Wellness in Cincinnati.",
+    "eyebrow": "The Holiday Collection",
+    "title": "That's a wrap",
+    "lede": "Our holiday rituals have finished for the season and are enjoying a spa day of their own. The rest of the menu is wide awake and would love to see you.",
+    # Gift card bonus reminder. Set to None after Feb 28, 2027 to remove it.
+    "bonus": {"eyebrow": "Holiday gift card bonus", "title": "Got a bonus? It's your turn.",
+              "text": "If you bought a gift card during our holiday special, your bonus is yours to spend on any service or product, at either location, from January 1 through February 28, 2027."},
+}
 ANNOUNCEMENT = "The Holiday Collection is here · Gift cards come with a 10% bonus through Dec 25"
 ANNOUNCEMENT_SHORT = "The Holiday Collection is here →"
 CODE = "2026CHRISTMAS"
