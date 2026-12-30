@@ -28,7 +28,7 @@
 },
 "asmr-scratch-therapy-claws": {
 "h": 1600,
-"key": "373210:1797204466",
+"key": "570588:1798638450",
 "w": 2400,
 "widths": [
 480,
@@ -468,6 +468,16 @@
 "widths": [
 480,
 960
+]
+},
+"gold-scratch-therapy-claws-asmr": {
+"h": 1600,
+"key": "570588:1798638463",
+"w": 2400,
+"widths": [
+480,
+960,
+1600
 ]
 },
 "group-spa-day": {
