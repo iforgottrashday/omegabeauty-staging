@@ -227,7 +227,7 @@ def pixels():
 HEROES = {
     "/experiences": ("head-spa-water-halo-closeup", "60% 45%"), "/enhancements": ("lash-extension-application", "50% 40%"),
     "/japaneseheadspa": ("head-spa-water-halo", "50% 35%"), "/facials": ("esthetician-facial-treatment", "50% 40%"),
-    "/massage": ("hot-stone-massage", "50% 50%"), "/asmr": ("asmr-scratch-therapy-claws", "50% 50%"),
+    "/massage": ("hot-stone-massage", "50% 50%"), "/asmr": ("scratch-therapy-lace-claws", "50% 30%"),
     "/foot-spa": ("omega-foot-spa", "50% 60%"), "/blowout-bar": ("otr-blowout-bar-wide", "50% 50%", "bright"),
     "/daypackages": ("head-spa-scalp-treatment", "50% 50%"), "/add-ons": ("dermaplaning-facial-add-on", "50% 58%"),
  "/facials-over-the-rhine": ("otr-facial-room-wide", "50% 50%"), "/facials-west-side": ("west-treatment-room", "50% 50%"),
