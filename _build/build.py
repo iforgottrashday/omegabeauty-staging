@@ -1065,7 +1065,7 @@ def stop_html(st):
             f'<div><h3>{esc(st["name"])}</h3><div class="g-tag">{esc(st["tag"])}</div><p>{esc(st["text"])}</p><address>{esc(st["where"])}</address><div class="g-links">{ls}</div></div></li>')
 guide_body = f'''<section class="hero inner on-dark g-hero" style="padding:0">
   {pic("head-spa-water-halo", "Japanese head spa at Omega", "100vw", eager=True, focus="50% 30%")}
-  <div class="wrap"><div class="eyebrow">For Cincinnati’s hotel guests</div><h1>Cincinnati’s <span style="white-space:nowrap">luxury escape</span></h1>
+  <div class="wrap"><div class="eyebrow">Visiting Cincinnati? Start here</div><h1>Cincinnati’s <span style="white-space:nowrap">luxury escape</span></h1>
     <p class="lede">You found our little guide. Here’s the spa menu, and our favorite way to spend a day in Cincinnati.</p>
     <div class="btns"><a class="btn" {x(BOOK)}>Book now</a><a class="btn ghost" href="#day">Plan my day</a></div></div>
 </section>
