@@ -51,7 +51,7 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
                          {'name': 'The Extension Comfort Head Spa',
                           'price': '$155',
                           'dur': '60 min',
-                          'desc': ['The traditional Head Spa experience modified for clients with hair extensions. A '
+                          'desc': ['The traditional Head Spa experience modified for clients with hair extensions, locs or braids. A '
                                    '60-minute ritual for the scalp and face. Features scalp analysis, purifying deep '
                                    'cleanse, intentional scalp massage, aromatherapy and halo waterfall rinse.'],
                           'book': 'https://booking.omegabeautycincy.com',
@@ -108,7 +108,7 @@ PAGE = {'hero': {'title': 'Japanese Head Spa', 'sub': "Home of Cincinnati's Orig
                'title': 'Frequently Asked Questions',
                'intro': [],
                'items': [{'q': 'Is Japanese Head Spa suitable for all hair types?',
-                          'a': ['We can not offer this service on anyone that has locs, braids or extensions.']},
+                          'a': ['Yes. If you have locs, braids or extensions, please book our Extension Comfort Head Spa, which is adapted for your hair.']},
                          {'q': 'How do I prepare for my treatment?',
                           'a': ['No special preparation is needed! Generally we recommend arriving for treatment '
                                 'wearing as few hair products as possible (such as gels, hairsprays and leave-in '

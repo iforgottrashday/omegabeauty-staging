@@ -108,7 +108,7 @@ PAGE = {'hero': {'title': 'Scalp Care', 'sub': 'Hydration, detox and relief'},
                'title': 'Frequently Asked Questions',
                'intro': [],
                'items': [{'q': 'Is Japanese Head Spa suitable for all hair types?',
-                          'a': ['We can not offer this service on anyone that has locs, braids or extensions.']},
+                          'a': ['Yes. If you have locs, braids or extensions, please book our Extension Comfort Head Spa, which is adapted for your hair.']},
                          {'q': 'How do I prepare for my treatment?',
                           'a': ['No special preparation is needed! Generally we recommend arriving for treatment '
                                 'wearing as few hair products as possible (such as gels, hairsprays and leave-in '
