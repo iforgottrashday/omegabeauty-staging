@@ -51,7 +51,7 @@ KNOW = [
     ("Book ahead", "We’re by appointment only. Book online or call 513-402-2216, and a credit card holds your spot. We don’t accept cash."),
     ("Plans change", "We need 48 hours’ notice to cancel or reschedule. Inside 48 hours the fee is 50% of the service; inside 24 hours it’s 100%."),
     ("Arrive early", "Come 15 minutes ahead for a short intake form. We’ll have a spa gown waiting."),
-    ("Head spa hair", "Come with clean, product-free hair. Head spas aren’t available for locs or braids; with extensions, book the Extension Comfort Head Spa."),
+    ("Head spa hair", "Come with clean, product-free hair. Wearing extensions? Book the Extension Comfort Head Spa."),
     ("Afterward", "Our self-serve blow-dry stations are complimentary. Want someone else to hold the dryer? Add a blowout when you book."),
     ("Who can come", "Guests must be 10 or older. Friends are welcome to book together."),
 ]
