@@ -1026,6 +1026,71 @@ for p in POSTS:
            "mainEntityOfPage": url_of(f"/post/{p['slug']}")}]
     page(f"/post/{p['slug']}", f"{p['seo_title']} | Omega Beauty & Wellness", p["desc"] or p["title"], body, ld=ld, img=p["cover"], og_type="article")
 
+# ------------------------------------------------------------------ hotel guide landing page (QR code in the printed booklet)
+GUIDE = load("guide")
+_menus = {}
+def menu_item(mod, name):
+    """Look up one service on the menu, so /guide always shows the current price and time."""
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get("name") == name and "price" in o:
+                return o
+            o = list(o.values())
+        if isinstance(o, (list, tuple)):
+            for v in o:
+                r = walk(v)
+                if r:
+                    return r
+    m = _menus.setdefault(mod, load(mod))
+    for k in dir(m):
+        if not k.startswith("_"):
+            r = walk(getattr(m, k))
+            if r:
+                return r
+    raise SystemExit(f"/guide: '{name}' is not on the {mod} menu any more; update _build/content/guide.py")
+def fav_html(mod, name, short, line):
+    it = menu_item(mod, name)
+    many = " / " in it["price"]
+    price = ("from " if many else "") + it["price"].split(" / ")[0]
+    dur = ("from " if many else "") + it["dur"].split(" / ")[0].replace("minutes", "min")
+    call = "call" in (it.get("note") or "").lower()
+    act = (f'<a class="btn sm ghost" href="{TEL}" aria-label="Call to book {esc(short)}">Call to book</a>' if call
+           else f'<a class="btn sm" {x(it.get("book") or BOOK)} aria-label="Book {esc(short)}">Book</a>')
+    return (f'<li><div><h3>{esc(short)}</h3><p>{esc(line)}</p></div>'
+            f'<div class="g-price"><b>{esc(price)}</b><span>{esc(dur)}</span></div>{act}</li>')
+def stop_html(st):
+    links = ([("Book your visit", BOOK), ("Get directions", LOCATIONS[0]["map"])] if st.get("omega") else st["links"])
+    ls = "".join(f'<a class="link" {x(u)} aria-label="{esc(t)}: {esc(st["name"])}">{esc(t)}</a>' for t, u in links)
+    return (f'<li class="{"us" if st.get("omega") else ""}"><div class="g-time">{esc(st["time"])}</div>'
+            f'<div><h3>{esc(st["name"])}</h3><div class="g-tag">{esc(st["tag"])}</div><p>{esc(st["text"])}</p><address>{esc(st["where"])}</address><div class="g-links">{ls}</div></div></li>')
+guide_body = f'''<section class="hero inner on-dark g-hero" style="padding:0">
+  {pic("head-spa-water-halo", "Japanese head spa at Omega", "100vw", eager=True, focus="50% 30%")}
+  <div class="wrap"><div class="eyebrow">For Cincinnati’s hotel guests</div><h1>Cincinnati’s <span style="white-space:nowrap">luxury escape</span></h1>
+    <p class="lede">You found our little guide. Here’s the spa menu, and our favorite way to spend a day in Cincinnati.</p>
+    <div class="btns"><a class="btn" {x(BOOK)}>Book now</a><a class="btn ghost" href="#day">Plan my day</a></div></div>
+</section>
+<section id="favorites"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">Guest favorites</div><h2>Start with one of these</h2></div><a class="link" href="/experiences">See the full menu</a></div>
+  <ul class="g-favs">{"".join(fav_html(*f) for f in GUIDE.FAVORITES)}</ul>
+</div></section>
+<section class="bg-linen" id="day"><div class="wrap g-day">
+  <div class="g-side"><div class="eyebrow">A day in Cincinnati</div><h2>{esc(GUIDE.DAY_TITLE).replace("Over-the-Rhine", '<span style="white-space:nowrap">Over-the-Rhine</span>')}</h2><p class="copy">{esc(GUIDE.DAY_INTRO)}</p>
+    <div class="g-photo">{pic("otr-front-door", "Omega OTR front door", "(max-width: 900px) 100vw, 40vw", focus="50% 100%")}</div></div>
+  <div><ol class="g-stops">{"".join(stop_html(s) for s in GUIDE.DAY)}</ol><p class="g-note">{esc(GUIDE.DAY_NOTE)}</p></div>
+</div></section>
+<section id="menu"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">The menu</div><h2>Find your ritual</h2></div><a class="link" href="/experiences">Browse all experiences</a></div>
+  <div class="cards">{"".join(card(p, t, i, b, "See prices") for p, _, t, i, b in EXPERIENCES)}</div>
+  <div class="g-enh"><h3>Award-winning enhancements</h3><p>In town for a big event, or a while? We do these beautifully too.</p>
+    <ul class="chips">{"".join(f'<li><a href="{p}">{esc(t)}</a></li>' for p, _, t, _, _ in ENHANCEMENTS)}</ul></div>
+</div></section>
+<section class="bg-linen" id="know"><div class="wrap"><div class="know"><h2>Before you visit</h2>
+  <dl class="terms">{"".join(f"<div><dt>{esc(t)}</dt><dd>{esc(d)}</dd></div>" for t, d in GUIDE.KNOW)}</dl></div></div></section>
+{locations_section("", "Two places to unwind")}
+{cta_band("Your quiet hour is waiting.", "Book online in a minute, or call and we’ll find a time that fits your trip.")}'''
+page("/guide", GUIDE.TITLE, GUIDE.DESC, guide_body,
+     ld=[crumbs_ld([("/", "Home"), ("/guide", "A Day in Cincinnati")]), spa_ld(LOCATIONS[0])], img="head-spa-water-halo")
+
 # ------------------------------------------------------------------ 404 + retired Wix pages
 page("/404", "Page not found | Omega Beauty & Wellness", "This page doesn't exist.",
      f'''<section class="page-hero plain" style="padding:140px 0"><div class="txt"><div class="eyebrow">404</div><h1>This page took a spa day</h1>
